@@ -125,7 +125,7 @@ textarea{min-height:60px;resize:vertical}
   <div id="otherWalks"></div>
   <div class="legend">Map key:<span class="sw" style="background:var(--new)"></span>new<span class="sw" style="background:var(--old)"></span>2014 re-checked<span class="sw" style="background:#7a8b6f"></span>2014 tree<span class="sw" style="border:2px solid #999;background:#fff"></span>2014 vacant site</div>
   <div class="row"><button id="closeWalk">Close</button></div>
-  <p class="help" style="text-align:center">App version 4</p>
+  <p class="help" style="text-align:center">App version 5</p>
 </div>
 
 <!-- GPS help -->
@@ -140,6 +140,8 @@ textarea{min-height:60px;resize:vertical}
   </ol>
   <p class="help">Still stuck? Open the page in a regular Safari tab, tap the <b>aA</b> button in the address bar, then Website Settings &gt; Location &gt; Allow.</p>
   <div class="row"><button id="gpsClose">Close</button><button id="gpsRetry" class="primary">Try again</button></div>
+  <label class="l">Details (screenshot this if it still fails)</label>
+  <pre id="gpsDiag" style="white-space:pre-wrap;font-size:12px;background:#f4f4f4;padding:8px;border-radius:8px;margin:0"></pre>
 </div>
 
 <div class="toast" id="toast"></div>
@@ -147,6 +149,7 @@ textarea{min-height:60px;resize:vertical}
 <script src="leaflet.js"></script>
 <script>
 "use strict";
+const APP_VERSION = 5;
 // ------------------------------------------------------------------ storage (IndexedDB)
 const DB = (() => {
   let db;
@@ -249,9 +252,29 @@ function showGps(a) {
 let watchId = null, gpsDenied = false;
 function gpsHelp(why) {
   $("gpsWhy").textContent = why;
+  showDiag();
   closeSheets(); $("gpsSheet").classList.add("on");
 }
+let lastErr = null;
+async function gpsDiag() {
+  let perm = "n/a";
+  try { perm = (await navigator.permissions.query({ name: "geolocation" })).state; } catch (e) {}
+  const standalone = window.navigator.standalone || matchMedia("(display-mode: standalone)").matches;
+  return [
+    "App version " + APP_VERSION,
+    "Last error: " + (lastErr ? `code ${lastErr.code} (${["", "permission denied", "position unavailable", "timeout"][lastErr.code] || "?"}) ${lastErr.message || ""}` : "none"),
+    "Permission: " + perm,
+    "Fixes received: " + fixes.length,
+    "Secure page: " + window.isSecureContext,
+    "Home Screen mode: " + !!standalone,
+    "Address: " + location.href.split("?")[0],
+    navigator.userAgent
+  ].join("\n");
+}
+async function showDiag() { $("gpsDiag").textContent = await gpsDiag(); }
 function gpsFail(e) {
+  lastErr = { code: e.code, message: e.message };
+  if ($("gpsSheet").classList.contains("on")) showDiag();
   const dot = document.querySelector("#gps .dot");
   dot.style.background = "var(--bad)";
   if (e.code === 1) {
@@ -259,13 +282,13 @@ function gpsFail(e) {
     $("gpsTxt").textContent = "GPS off · tap";
     gpsHelp("Your iPhone is blocking location for this app, so it can't place pins. Fix it in Settings:");
   } else if (!fixes.length) {
-    $("gpsTxt").textContent = e.code === 3 ? "Searching…" : "No fix · tap";
+    $("gpsTxt").textContent = e.code === 3 ? "Searching… · tap" : "No fix · tap";
   }
 }
 function startGps(fromTap) {
   if (!navigator.geolocation) { $("gpsTxt").textContent = "No GPS"; return; }
   if (!window.isSecureContext) { gpsHelp("Location only works over https. Open the https:// address."); return; }
-  if (watchId !== null) navigator.geolocation.clearWatch(watchId);
+  if (watchId !== null && watchId >= 0) navigator.geolocation.clearWatch(watchId);
   gpsDenied = false;
   $("gpsTxt").textContent = "GPS…";
   const opts = { enableHighAccuracy: true, maximumAge: 0, timeout: 30000 };
@@ -281,12 +304,19 @@ function startGps(fromTap) {
     } else { me.setLatLng(ll); meCircle.setLatLng(ll).setRadius(f.a); }
     if (!followed) { map.setView(ll, 18); followed = true; }
   };
-  // A one-off request first: iOS is more willing to show the permission prompt for it, especially after a tap.
-  navigator.geolocation.getCurrentPosition(onFix, gpsFail, opts);
-  watchId = navigator.geolocation.watchPosition(onFix, gpsFail, opts);
+  // One request at a time: ask once, and only start the continuous watch after the first fix.
+  // Two overlapping requests can make iOS refuse the second one while the prompt is showing.
+  watchId = -1;
+  navigator.geolocation.getCurrentPosition(p => {
+    onFix(p);
+    watchId = navigator.geolocation.watchPosition(onFix, gpsFail, opts);
+  }, gpsFail, opts);
   if (fromTap) toast("Asking for location…");
 }
-$("gps").onclick = () => startGps(true);
+$("gps").onclick = () => {
+  if (lastErr && !fixes.length) { gpsHelp("Location isn't coming through yet. The details below say why."); return; }
+  startGps(true);
+};
 $("gpsRetry").onclick = () => { $("gpsSheet").classList.remove("on"); startGps(true); };
 $("gpsClose").onclick = () => $("gpsSheet").classList.remove("on");
 function bestFix() {
