@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Tree Log">
+<meta name="theme-color" content="#1e4d2b">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="stylesheet" href="leaflet.css">
+<title>Bristol Tree Log</title>
+<style>
+:root{--g:#1e4d2b;--g2:#2f7a44;--new:#1d9e4a;--old:#2a6fd6;--bad:#c0392b;--warn:#d68910;--ok:#1d9e4a;--bg:#fff;--fg:#1b1b1b;--mut:#6b6b6b;--line:#ddd}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;font:16px/1.35 -apple-system,BlinkMacSystemFont,"Helvetica Neue",sans-serif;color:var(--fg);background:#000;overscroll-behavior:none}
+#map{position:fixed;inset:0}
+button{font:inherit;border:0;border-radius:12px;padding:12px 14px;background:#eee;color:var(--fg)}
+button:active{opacity:.7}
+.top{position:fixed;left:0;right:0;top:0;padding:calc(env(safe-area-inset-top) + 8px) 10px 8px;display:flex;gap:8px;align-items:center;z-index:1000;pointer-events:none}
+.top>*{pointer-events:auto}
+.chip{background:rgba(255,255,255,.95);box-shadow:0 1px 6px rgba(0,0,0,.25);border-radius:22px;padding:9px 14px;font-weight:600;font-size:15px}
+#walkBtn{flex:1;min-width:0;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#gps{white-space:nowrap}
+#gps .dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:#999;margin-right:6px;vertical-align:0}
+.side{position:fixed;right:10px;top:calc(env(safe-area-inset-top) + 64px);display:flex;flex-direction:column;gap:8px;z-index:1000}
+.side button{width:46px;height:46px;padding:0;border-radius:23px;background:rgba(255,255,255,.95);box-shadow:0 1px 6px rgba(0,0,0,.25);font-size:20px}
+.bottom{position:fixed;left:0;right:0;bottom:0;padding:10px 12px calc(env(safe-area-inset-bottom) + 12px);z-index:1000}
+#logBtn{width:100%;background:var(--g);color:#fff;font-size:19px;font-weight:700;padding:17px;border-radius:16px;box-shadow:0 2px 10px rgba(0,0,0,.35)}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:1100;background:var(--bg);border-radius:18px 18px 0 0;box-shadow:0 -2px 16px rgba(0,0,0,.3);max-height:62vh;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:14px 14px calc(env(safe-area-inset-bottom) + 14px);display:none}
+.sheet.full{max-height:88vh}
+.sheet.on{display:block}
+.sheet h2{margin:0 0 10px;font-size:19px}
+.row{display:flex;gap:8px;margin:10px 0}
+.row>*{flex:1}
+.seg button{background:#eee;font-weight:600}
+.seg button.sel.new{background:var(--new);color:#fff}
+.seg button.sel.old{background:var(--old);color:#fff}
+label.l{display:block;font-size:13px;color:var(--mut);margin:12px 0 4px;text-transform:uppercase;letter-spacing:.04em}
+input[type=text],textarea{width:100%;font:inherit;font-size:16px;padding:11px;border:1px solid var(--line);border-radius:10px;background:#fafafa}
+textarea{min-height:60px;resize:vertical}
+.pinfo{font-size:14px;color:var(--mut)}
+.near{list-style:none;margin:0;padding:0}
+.near li{padding:10px;border:1px solid var(--line);border-radius:10px;margin:6px 0;display:flex;justify-content:space-between;gap:8px}
+.near li.sel{border:2px solid var(--old);background:#eef4fd}
+.near small{color:var(--mut)}
+.primary{background:var(--g);color:#fff;font-weight:700}
+.danger{background:#fbeaea;color:var(--bad);font-weight:600}
+#thumb{max-width:100%;max-height:160px;border-radius:10px;display:none;margin-top:8px}
+.list{list-style:none;margin:0;padding:0}
+.list li{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.list li .tag{font-size:12px;font-weight:700;color:#fff;border-radius:6px;padding:2px 6px}
+.list li .tag.new{background:var(--new)}.list li .tag.old{background:var(--old)}
+.list li .t{flex:1;min-width:0}
+.list li .t div{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.list li small{color:var(--mut)}
+.list li img{width:44px;height:44px;object-fit:cover;border-radius:8px}
+.help{font-size:14px;color:var(--mut);margin:6px 0}
+.toast{position:fixed;left:50%;transform:translateX(-50%);top:calc(env(safe-area-inset-top) + 70px);background:rgba(0,0,0,.85);color:#fff;padding:10px 16px;border-radius:20px;z-index:2000;font-size:15px;display:none;max-width:90vw;text-align:center}
+.legend{font-size:12px;color:var(--mut);margin-top:10px}
+.sw{display:inline-block;width:10px;height:10px;border-radius:50%;margin:0 4px 0 10px;vertical-align:0}
+</style>
+</head>
+<body>
+<div id="map"></div>
+
+<div class="top">
+  <button id="walkBtn" class="chip">Walk</button>
+  <div id="gps" class="chip"><span class="dot"></span><span id="gpsTxt">GPS…</span></div>
+</div>
+<div class="side">
+  <button id="meBtn" title="Center on me">◎</button>
+  <button id="layerBtn" title="Map or satellite">🛰</button>
+</div>
+<div class="bottom"><button id="logBtn">＋ Log tree here</button></div>
+
+<!-- Log / edit a tree -->
+<div id="logSheet" class="sheet">
+  <h2 id="logTitle">Log a tree</h2>
+  <div class="pinfo" id="pinInfo"></div>
+  <div class="row seg">
+    <button id="tNew" class="new">New tree</button>
+    <button id="tOld" class="old">2014 tree</button>
+  </div>
+  <div id="oldBox" style="display:none">
+    <label class="l">Which 2014 tree? (or tap one on the map)</label>
+    <ul class="near" id="nearList"></ul>
+  </div>
+  <label class="l">Species</label>
+  <input type="text" id="species" list="spList" placeholder="Leave blank if not sure" autocomplete="off" autocapitalize="words">
+  <datalist id="spList"></datalist>
+  <div class="row" id="sameRow" style="display:none;margin-top:6px"><button id="sameBtn"></button></div>
+  <label class="l">Note</label>
+  <textarea id="note" placeholder="Condition, stake, staff tag, anything"></textarea>
+  <label class="l">Photo</label>
+  <div class="row" style="margin-top:0">
+    <button id="photoBtn">📷 Take photo</button>
+    <button id="photoDel" class="danger" style="display:none;flex:0 0 auto">Remove</button>
+  </div>
+  <input type="file" id="photoIn" accept="image/*" capture="environment" style="display:none">
+  <img id="thumb" alt="">
+  <p class="help">Drag the pin on the map if it's a little off.</p>
+  <div class="row">
+    <button id="cancelBtn">Cancel</button>
+    <button id="saveBtn" class="primary">Save</button>
+  </div>
+  <div class="row" id="delRow" style="display:none"><button id="deleteBtn" class="danger">Delete this tree</button></div>
+</div>
+
+<!-- Walk panel -->
+<div id="walkSheet" class="sheet full">
+  <h2 id="wTitle">Walk</h2>
+  <div class="pinfo" id="wInfo"></div>
+  <div class="row">
+    <button id="expGeo" class="primary">Save walk file</button>
+    <button id="expPho">Save photos</button>
+  </div>
+  <p class="help">Save the walk file into <b>Trees/build/walks</b> and the photos into <b>walks/photos</b> in Dropbox. Saving again later just updates the same trees.</p>
+  <ul class="list" id="treeList"></ul>
+  <label class="l">Start a new walk</label>
+  <div class="row" style="margin-top:0">
+    <input type="text" id="newWalkName" placeholder="e.g. West Street">
+    <button id="newWalkBtn" style="flex:0 0 auto">Start</button>
+  </div>
+  <div id="otherWalks"></div>
+  <div class="legend">Map key:<span class="sw" style="background:var(--new)"></span>new<span class="sw" style="background:var(--old)"></span>2014 re-checked<span class="sw" style="background:#7a8b6f"></span>2014 tree<span class="sw" style="border:2px solid #999;background:#fff"></span>2014 vacant site</div>
+  <div class="row"><button id="closeWalk">Close</button></div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="leaflet.js"></script>
+<script>
+"use strict";
+// ------------------------------------------------------------------ storage (IndexedDB)
+const DB = (() => {
+  let db;
+  const open = () => new Promise((res, rej) => {
+    const r = indexedDB.open("treelog", 1);
+    r.onupgradeneeded = () => {
+      const d = r.result;
+      d.createObjectStore("walks", { keyPath: "id" });
+      d.createObjectStore("trees", { keyPath: "uuid" }).createIndex("walk", "walk");
+      d.createObjectStore("photos");
+      d.createObjectStore("meta");
+    };
+    r.onsuccess = () => { db = r.result; res(); };
+    r.onerror = () => rej(r.error);
+  });
+  const tx = (store, mode, fn) => new Promise((res, rej) => {
+    const t = db.transaction(store, mode), s = t.objectStore(store);
+    const out = fn(s);
+    t.oncomplete = () => res(out && "result" in out ? out.result : undefined);
+    t.onerror = () => rej(t.error);
+  });
+  return {
+    open,
+    get: (st, k) => tx(st, "readonly", s => s.get(k)),
+    put: (st, v, k) => tx(st, "readwrite", s => k === undefined ? s.put(v) : s.put(v, k)),
+    del: (st, k) => tx(st, "readwrite", s => s.delete(k)),
+    all: st => tx(st, "readonly", s => s.getAll()),
+    byWalk: w => tx("trees", "readonly", s => s.index("walk").getAll(w)),
+  };
+})();
+
+// ------------------------------------------------------------------ helpers
+const $ = id => document.getElementById(id);
+const pad = n => String(n).padStart(2, "0");
+const today = (d = new Date()) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+const slug = s => (s || "walk").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "walk";
+const title = s => s ? s.toLowerCase().replace(/\b[a-z]/g, c => c.toUpperCase()) : s;
+const uid8 = () => (crypto.randomUUID ? crypto.randomUUID() : Math.random().toString(16).slice(2) + "00000000").replace(/-/g, "").slice(0, 8);
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+function metres(y1, x1, y2, x2) {
+  const dy = (y1 - y2) * 111320, dx = (x1 - x2) * 111320 * Math.cos((y1 + y2) / 2 * Math.PI / 180);
+  return Math.hypot(dx, dy);
+}
+let toastT;
+function toast(msg, ms = 2200) {
+  const t = $("toast"); t.textContent = msg; t.style.display = "block";
+  clearTimeout(toastT); toastT = setTimeout(() => t.style.display = "none", ms);
+}
+const PLACEHOLDER = /^(BROADLEAF|CONIFER)/;
+
+// ------------------------------------------------------------------ map
+const map = L.map("map", { zoomControl: false, attributionControl: true }).setView([44.1335, -73.0790], 16);
+const street = L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 20, maxNativeZoom: 19, attribution: "© OpenStreetMap" });
+const sat = L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}", { maxZoom: 20, maxNativeZoom: 19, attribution: "Esri imagery" });
+let useSat = localStorage.getItem("treelog-sat") === "1";
+(useSat ? sat : street).addTo(map);
+$("layerBtn").onclick = () => {
+  map.removeLayer(useSat ? sat : street); useSat = !useSat;
+  (useSat ? sat : street).addTo(map); localStorage.setItem("treelog-sat", useSat ? "1" : "0");
+  $("layerBtn").textContent = useSat ? "🗺" : "🛰";
+};
+$("layerBtn").textContent = useSat ? "🗺" : "🛰";
+
+const baseLayer = L.layerGroup().addTo(map);
+const logLayer = L.layerGroup().addTo(map);
+let BASE = [], baseMarkers = new Map();
+
+async function loadBase() {
+  const r = await fetch("trees2014.json");
+  const j = await r.json();
+  BASE = j.trees.map(a => ({ tid: a[0], y: a[1], x: a[2], sp: a[3], d: a[4], c: a[5], st: a[6], hn: a[7] }));
+  const species = new Map();
+  for (const b of BASE) {
+    const vacant = b.c === "VACANT";
+    const m = L.circleMarker([b.y, b.x], {
+      radius: 6, weight: vacant ? 2 : 1, color: vacant ? "#999" : "#3d4a35",
+      fillColor: vacant ? "#fff" : "#7a8b6f", fillOpacity: vacant ? .6 : .85
+    }).addTo(baseLayer);
+    m.on("click", () => onBaseTap(b));
+    m.bindTooltip(() => baseLabel(b), { direction: "top", offset: [0, -6] });
+    baseMarkers.set(b.tid, m);
+    if (b.sp && !PLACEHOLDER.test(b.sp)) species.set(b.sp, (species.get(b.sp) || 0) + 1);
+  }
+  const names = [...species.keys()].map(title).sort();
+  $("spList").innerHTML = names.map(n => `<option value="${esc(n)}">`).join("");
+}
+function baseLabel(b) {
+  if (b.c === "VACANT") return `Vacant site${b.st ? ", " + (b.hn ? b.hn + " " : "") + b.st : ""}`;
+  return `${title(b.sp) || "Unidentified"}${b.d ? ", " + b.d : ""}${b.c ? ", " + title(b.c) : ""}${b.st ? "<br>" + (b.hn ? b.hn + " " : "") + b.st : ""}`;
+}
+
+// ------------------------------------------------------------------ GPS
+let fixes = [], me = null, meCircle = null, followed = false;
+function accClass(a) { return a <= 5 ? "ok" : a <= 10 ? "warn" : "bad"; }
+function showGps(a) {
+  const c = { ok: "var(--ok)", warn: "var(--warn)", bad: "var(--bad)" }[accClass(a)];
+  document.querySelector("#gps .dot").style.background = c;
+  $("gpsTxt").textContent = `±${Math.round(a)} m`;
+}
+function startGps() {
+  if (!navigator.geolocation) { $("gpsTxt").textContent = "No GPS"; return; }
+  navigator.geolocation.watchPosition(p => {
+    const f = { y: p.coords.latitude, x: p.coords.longitude, a: p.coords.accuracy, t: Date.now() };
+    fixes.push(f); fixes = fixes.filter(q => f.t - q.t < 12000);
+    showGps(f.a);
+    const ll = [f.y, f.x];
+    if (!me) {
+      meCircle = L.circle(ll, { radius: f.a, weight: 1, color: "#2a6fd6", fillOpacity: .12, interactive: false }).addTo(map);
+      me = L.circleMarker(ll, { radius: 7, weight: 3, color: "#fff", fillColor: "#2a6fd6", fillOpacity: 1, interactive: false }).addTo(map);
+    } else { me.setLatLng(ll); meCircle.setLatLng(ll).setRadius(f.a); }
+    if (!followed) { map.setView(ll, 18); followed = true; }
+  }, e => {
+    $("gpsTxt").textContent = e.code === 1 ? "GPS blocked" : "No fix";
+    document.querySelector("#gps .dot").style.background = "var(--bad)";
+    if (e.code === 1) toast("Location is off for this app. Turn it on in Settings > Privacy > Location Services.", 5000);
+  }, { enableHighAccuracy: true, maximumAge: 0, timeout: 30000 });
+}
+function bestFix() {
+  // Best reading from the last 3 seconds only, so a fix from 20 m back up the street never wins.
+  if (!fixes.length) return null;
+  const last = fixes[fixes.length - 1].t;
+  if (Date.now() - last > 20000) return null;
+  return fixes.filter(f => last - f.t <= 3000).reduce((a, b) => b.a < a.a ? b : a);
+}
+$("meBtn").onclick = () => { const f = bestFix(); if (f) map.setView([f.y, f.x], Math.max(map.getZoom(), 18)); else toast("Waiting for GPS"); };
+
+// ------------------------------------------------------------------ walks
+let walk = null;
+async function ensureWalk() {
+  const id = await DB.get("meta", "current");
+  walk = id ? await DB.get("walks", id) : null;
+  if (!walk) await newWalk("Tree walk");
+}
+async function newWalk(name) {
+  walk = { id: uid8(), name: name.trim() || "Tree walk", date: today(), created: Date.now() };
+  await DB.put("walks", walk); await DB.put("meta", walk.id, "current");
+}
+async function refresh() {
+  const trees = await DB.byWalk(walk.id);
+  $("walkBtn").textContent = `🌳 ${walk.name} · ${trees.length}`;
+  logLayer.clearLayers();
+  const all = await DB.all("trees");
+  for (const t of all) {
+    const mine = t.walk === walk.id;
+    const m = L.circleMarker([t.y, t.x], {
+      radius: mine ? 8 : 6, weight: 2, color: "#fff",
+      fillColor: t.status === "new" ? "#1d9e4a" : "#2a6fd6", fillOpacity: mine ? 1 : .45
+    }).addTo(logLayer);
+    m.on("click", () => openLog(t));
+  }
+  return trees;
+}
+
+// ------------------------------------------------------------------ log sheet
+let cur = null, pin = null, photoBlob = null, photoChanged = false;
+const pinIcon = L.divIcon({ className: "", html: '<div style="width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:50%;background:#e74c3c;border:4px solid #fff;box-shadow:0 1px 6px rgba(0,0,0,.5)"></div>', iconSize: [0, 0] });
+
+$("logBtn").onclick = () => {
+  const f = bestFix();
+  if (!f) { toast("No GPS fix yet. Give it a few seconds outside."); return; }
+  if (f.a > 15) toast(`GPS is only ±${Math.round(f.a)} m. Drag the pin to the trunk if you can see it.`, 3500);
+  openLog({ uuid: uid8(), walk: walk.id, status: "new", tid: null, y: f.y, x: f.x, acc: Math.round(f.a * 10) / 10, species: "", note: "", file: null, isNew: true });
+};
+
+async function openLog(t) {
+  cur = { ...t };
+  closeSheets();
+  $("logTitle").textContent = t.isNew ? "Log a tree" : "Edit tree";
+  $("delRow").style.display = t.isNew ? "none" : "flex";
+  $("species").value = t.species || "";
+  $("note").value = t.note || "";
+  photoChanged = false;
+  photoBlob = t.file ? await DB.get("photos", t.file) : null;
+  showThumb();
+  if (pin) map.removeLayer(pin);
+  pin = L.marker([t.y, t.x], { icon: pinIcon, draggable: true, zIndexOffset: 1000 }).addTo(map);
+  pin.on("dragend", () => { const p = pin.getLatLng(); cur.y = p.lat; cur.x = p.lng; cur.moved = true; renderLog(); });
+  map.setView([t.y, t.x], Math.max(map.getZoom(), 19));
+  map.panBy([0, window.innerHeight * 0.25], { animate: false });
+  $("logSheet").classList.add("on");
+  $("logBtn").parentNode.style.display = "none";
+  renderLog();
+}
+function nearest(y, x, n = 4, max = 30) {
+  return BASE.filter(b => b.c !== "VACANT").map(b => ({ b, m: metres(y, x, b.y, b.x) }))
+    .filter(o => o.m <= max).sort((a, c) => a.m - c.m).slice(0, n);
+}
+function renderLog() {
+  $("tNew").classList.toggle("sel", cur.status === "new");
+  $("tOld").classList.toggle("sel", cur.status === "old");
+  $("oldBox").style.display = cur.status === "old" ? "block" : "none";
+  $("pinInfo").textContent = `Pin ±${cur.acc ?? "?"} m GPS${cur.moved ? ", moved by hand" : ""}`;
+  if (cur.status === "old") {
+    let near = nearest(cur.y, cur.x);
+    if (cur.tid && !near.some(o => o.b.tid === cur.tid)) {
+      const b = BASE.find(q => q.tid === cur.tid);
+      if (b) near = [{ b, m: metres(cur.y, cur.x, b.y, b.x) }, ...near];
+    }
+    $("nearList").innerHTML = near.length ? near.map(o => `<li data-tid="${o.b.tid}" class="${o.b.tid === cur.tid ? "sel" : ""}">
+      <span><b>${esc(title(o.b.sp) || "Unidentified")}</b>${o.b.d ? " " + esc(o.b.d) : ""}<br><small>${esc([o.b.st ? (o.b.hn ? o.b.hn + " " : "") + o.b.st : "", title(o.b.c)].filter(Boolean).join(" · "))}</small></span>
+      <small>${Math.round(o.m)} m</small></li>`).join("")
+      : `<li><small>No 2014 tree within 30 m. Tap one on the map, or log it as new.</small></li>`;
+    for (const li of $("nearList").querySelectorAll("li[data-tid]")) li.onclick = () => selectOld(+li.dataset.tid);
+    const b = cur.tid && BASE.find(q => q.tid === cur.tid);
+    if (b && b.sp && !PLACEHOLDER.test(b.sp)) {
+      $("sameRow").style.display = "flex"; $("sameBtn").textContent = `Same as 2014: ${title(b.sp)}`;
+      $("sameBtn").onclick = () => { $("species").value = title(b.sp); };
+    } else $("sameRow").style.display = "none";
+  } else $("sameRow").style.display = "none";
+  highlightBase();
+}
+let hl = null;
+function highlightBase() {
+  if (hl) { hl.setStyle({ weight: 1, color: "#3d4a35", radius: 6 }); hl = null; }
+  if (cur && cur.status === "old" && cur.tid) {
+    hl = baseMarkers.get(cur.tid);
+    if (hl) hl.setStyle({ weight: 4, color: "#2a6fd6", radius: 9 }).bringToFront();
+  }
+}
+function selectOld(tid) { cur.tid = tid; cur.status = "old"; renderLog(); }
+function onBaseTap(b) {
+  if (!cur || !$("logSheet").classList.contains("on")) return;
+  if (b.c === "VACANT") { toast("That's a 2014 vacant site. Log a tree there as new."); return; }
+  selectOld(b.tid);
+}
+$("tNew").onclick = () => { cur.status = "new"; cur.tid = null; renderLog(); };
+$("tOld").onclick = () => {
+  cur.status = "old";
+  if (!cur.tid) { const n = nearest(cur.y, cur.x, 1); if (n.length && n[0].m <= 8) cur.tid = n[0].b.tid; }
+  renderLog();
+};
+
+// photo
+$("photoBtn").onclick = () => $("photoIn").click();
+$("photoIn").onchange = async e => {
+  const f = e.target.files[0]; e.target.value = "";
+  if (!f) return;
+  try { photoBlob = await toJpeg(f); photoChanged = true; showThumb(); }
+  catch (err) { toast("Couldn't read that photo."); }
+};
+$("photoDel").onclick = () => { photoBlob = null; photoChanged = true; showThumb(); };
+function showThumb() {
+  const im = $("thumb");
+  if (im.src) URL.revokeObjectURL(im.src);
+  if (photoBlob) { im.src = URL.createObjectURL(photoBlob); im.style.display = "block"; $("photoDel").style.display = "block"; $("photoBtn").textContent = "📷 Retake"; }
+  else { im.removeAttribute("src"); im.style.display = "none"; $("photoDel").style.display = "none"; $("photoBtn").textContent = "📷 Take photo"; }
+}
+function toJpeg(file, max = 1600) {
+  return new Promise((res, rej) => {
+    const url = URL.createObjectURL(file), img = new Image();
+    img.onload = () => {
+      const k = Math.min(1, max / Math.max(img.naturalWidth, img.naturalHeight));
+      const c = document.createElement("canvas");
+      c.width = Math.round(img.naturalWidth * k); c.height = Math.round(img.naturalHeight * k);
+      c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+      URL.revokeObjectURL(url);
+      c.toBlob(b => b ? res(b) : rej(new Error("encode")), "image/jpeg", 0.82);
+    };
+    img.onerror = () => { URL.revokeObjectURL(url); rej(new Error("load")); };
+    img.src = url;
+  });
+}
+function photoName(d = new Date()) {
+  return `JPEG_${d.getFullYear()}${pad(d.getMonth() + 1)}${pad(d.getDate())}${pad(d.getHours())}${pad(d.getMinutes())}${pad(d.getSeconds())}${String(d.getMilliseconds()).padStart(3, "0")}.jpg`;
+}
+
+$("saveBtn").onclick = async () => {
+  if (cur.status === "old" && !cur.tid) { toast("Pick which 2014 tree, or switch to New tree."); return; }
+  cur.species = $("species").value.trim();
+  cur.note = $("note").value.trim();
+  if (photoChanged) {
+    if (cur.file) await DB.del("photos", cur.file);
+    cur.file = null;
+    if (photoBlob) { cur.file = photoName(); await DB.put("photos", photoBlob, cur.file); }
+  }
+  const now = new Date();
+  if (cur.isNew) { cur.date = today(now); cur.time = now.toISOString(); }
+  cur.edited = now.toISOString();
+  delete cur.isNew;
+  await DB.put("trees", cur);
+  toast(cur.status === "new" ? "New tree saved" : "2014 tree saved");
+  closeLog(); refresh();
+};
+$("cancelBtn").onclick = () => closeLog();
+$("deleteBtn").onclick = async () => {
+  if (!confirm("Delete this tree from the walk?")) return;
+  if (cur.file) await DB.del("photos", cur.file);
+  await DB.del("trees", cur.uuid);
+  toast("Deleted"); closeLog(); refresh();
+};
+function closeLog() {
+  $("logSheet").classList.remove("on");
+  $("logBtn").parentNode.style.display = "block";
+  if (pin) { map.removeLayer(pin); pin = null; }
+  cur = null; highlightBase();
+}
+function closeSheets() { $("walkSheet").classList.remove("on"); }
+
+// ------------------------------------------------------------------ walk panel
+$("walkBtn").onclick = () => { if ($("logSheet").classList.contains("on")) return; openWalk(); };
+$("closeWalk").onclick = () => { $("walkSheet").classList.remove("on"); $("logBtn").parentNode.style.display = "block"; };
+async function openWalk() {
+  const trees = (await refresh()).sort((a, b) => (b.time || "").localeCompare(a.time || ""));
+  const nNew = trees.filter(t => t.status === "new").length, nPh = trees.filter(t => t.file).length;
+  $("wTitle").textContent = walk.name;
+  $("wInfo").textContent = `Started ${walk.date} · ${trees.length} trees (${nNew} new, ${trees.length - nNew} from 2014) · ${nPh} photos`;
+  $("expPho").disabled = !nPh;
+  const ul = $("treeList"); ul.innerHTML = "";
+  for (const t of trees) {
+    const li = document.createElement("li");
+    const b = t.tid && BASE.find(q => q.tid === t.tid);
+    li.innerHTML = `<span class="tag ${t.status}">${t.status === "new" ? "NEW" : "2014"}</span>
+      <span class="t"><div><b>${esc(t.species || "Species not set")}</b></div><div><small>${esc(t.note || (b ? (b.hn ? b.hn + " " : "") + (b.st || "") : ""))}</small></div></span>`;
+    if (t.file) {
+      const ph = await DB.get("photos", t.file);
+      if (ph) { const im = document.createElement("img"); im.src = URL.createObjectURL(ph); li.appendChild(im); }
+    }
+    li.onclick = () => openLog(t);
+    ul.appendChild(li);
+  }
+  if (!trees.length) ul.innerHTML = `<li><small>No trees yet. Close this and tap “Log tree here”.</small></li>`;
+  const walks = (await DB.all("walks")).filter(w => w.id !== walk.id).sort((a, b) => b.created - a.created);
+  $("otherWalks").innerHTML = walks.length ? `<label class="l">Earlier walks</label>` + walks.map(w => `<div class="row" style="margin:4px 0"><button data-w="${w.id}">${esc(w.date)} · ${esc(w.name)}</button></div>`).join("") : "";
+  for (const btn of $("otherWalks").querySelectorAll("button[data-w]")) btn.onclick = async () => {
+    walk = await DB.get("walks", btn.dataset.w); await DB.put("meta", walk.id, "current"); openWalk();
+  };
+  $("logBtn").parentNode.style.display = "none";
+  $("walkSheet").classList.add("on");
+}
+$("newWalkBtn").onclick = async () => {
+  const n = $("newWalkName").value.trim();
+  if (!n) { toast("Give the walk a name, like the street."); return; }
+  await newWalk(n); $("newWalkName").value = ""; toast(`Started “${n}”`); openWalk();
+};
+
+// ------------------------------------------------------------------ export
+function walkFileName() { return `${walk.date}_${slug(walk.name)}.geojson`; }
+async function buildGeoJSON() {
+  const trees = (await DB.byWalk(walk.id)).sort((a, b) => (a.time || "").localeCompare(b.time || ""));
+  const r7 = v => Math.round(v * 1e7) / 1e7;
+  return {
+    type: "FeatureCollection",
+    name: `Bristol street tree walk, ${walk.name}, ${walk.date}`,
+    crs: { type: "name", properties: { name: "urn:ogc:def:crs:OGC:1.3:CRS84" } },
+    features: trees.map(t => ({
+      type: "Feature",
+      geometry: { type: "Point", coordinates: [r7(t.x), r7(t.y)] },
+      properties: {
+        uuid: t.uuid,
+        label: (t.status === "new" ? "New tree" : "2014 tree") + (t.note ? ": " + t.note : ""),
+        species: t.species || null,
+        date: t.date,
+        file: t.file || null,
+        status: t.status,
+        tid_2014: t.status === "old" ? t.tid : null,
+        note: t.note || null,
+        accuracy_m: t.acc ?? null,
+        moved_by_hand: !!t.moved,
+        time: t.time || null
+      }
+    }))
+  };
+}
+async function shareFiles(files, what) {
+  if (navigator.canShare && navigator.canShare({ files })) {
+    try { await navigator.share({ files }); return; }
+    catch (e) { if (e.name === "AbortError") return; }
+  }
+  // Fallback: plain downloads (desktop browsers).
+  for (const f of files) {
+    const a = document.createElement("a"); a.href = URL.createObjectURL(f); a.download = f.name;
+    document.body.appendChild(a); a.click(); a.remove();
+    await new Promise(r => setTimeout(r, 300));
+  }
+  toast(`${what} downloaded`);
+}
+$("expGeo").onclick = async () => {
+  const gj = await buildGeoJSON();
+  if (!gj.features.length) { toast("No trees in this walk yet."); return; }
+  const f = new File([JSON.stringify(gj, null, 1)], walkFileName(), { type: "application/geo+json" });
+  await shareFiles([f], "Walk file");
+};
+$("expPho").onclick = async () => {
+  const trees = await DB.byWalk(walk.id), files = [];
+  for (const t of trees) if (t.file) {
+    const b = await DB.get("photos", t.file);
+    if (b) files.push(new File([b], t.file, { type: "image/jpeg" }));
+  }
+  if (!files.length) { toast("No photos in this walk."); return; }
+  await shareFiles(files, `${files.length} photos`);
+};
+
+// ------------------------------------------------------------------ start
+(async () => {
+  await DB.open();
+  if (navigator.storage && navigator.storage.persist) navigator.storage.persist();
+  await ensureWalk();
+  await loadBase();
+  await refresh();
+  startGps();
+  if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
+})();
+</script>
+</body>
+</html>
