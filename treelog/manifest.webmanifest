@@ -3,7 +3,7 @@
   "short_name": "Tree Log",
   "start_url": "./",
   "scope": "./",
-  "display": "standalone",
+  "display": "browser",
   "background_color": "#1e4d2b",
   "theme_color": "#1e4d2b",
   "icons": [
