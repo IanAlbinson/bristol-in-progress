@@ -23,7 +23,7 @@ button:active{opacity:.7}
 .top>*{pointer-events:auto}
 .chip{background:rgba(255,255,255,.95);box-shadow:0 1px 6px rgba(0,0,0,.25);border-radius:22px;padding:9px 14px;font-weight:600;font-size:15px}
 #walkBtn{flex:1;min-width:0;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#gps{white-space:nowrap}
+#gps{white-space:nowrap;cursor:pointer}
 #gps .dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:#999;margin-right:6px;vertical-align:0}
 .side{position:fixed;right:10px;top:calc(env(safe-area-inset-top) + 64px);display:flex;flex-direction:column;gap:8px;z-index:1000}
 .side button{width:46px;height:46px;padding:0;border-radius:23px;background:rgba(255,255,255,.95);box-shadow:0 1px 6px rgba(0,0,0,.25);font-size:20px}
@@ -127,6 +127,21 @@ textarea{min-height:60px;resize:vertical}
   <div id="otherWalks"></div>
   <div class="legend">Map key:<span class="sw" style="background:var(--new)"></span>new<span class="sw" style="background:var(--old)"></span>2014 re-checked<span class="sw" style="background:#7a8b6f"></span>2014 tree<span class="sw" style="border:2px solid #999;background:#fff"></span>2014 vacant site</div>
   <div class="row"><button id="closeWalk">Close</button></div>
+  <p class="help" style="text-align:center">App version 3</p>
+</div>
+
+<!-- GPS help -->
+<div id="gpsSheet" class="sheet">
+  <h2>Turn on location</h2>
+  <p id="gpsWhy" class="help" style="font-size:15px;color:var(--fg)"></p>
+  <ol style="padding-left:20px;margin:8px 0;line-height:1.5">
+    <li>Settings &gt; Privacy &amp; Security &gt; <b>Location Services</b>: on.</li>
+    <li>On that same screen, scroll down to <b>Safari Websites</b>: set to <b>While Using the App</b>, and turn on <b>Precise Location</b>.</li>
+    <li>Settings &gt; Apps &gt; Safari &gt; <b>Location</b>: set to <b>Ask</b> or <b>Allow</b>.</li>
+    <li>Swipe this app closed, open it again, and tap <b>Allow</b> when it asks.</li>
+  </ol>
+  <p class="help">Still stuck? Open the page in a regular Safari tab, tap the <b>aA</b> button in the address bar, then Website Settings &gt; Location &gt; Allow.</p>
+  <div class="row"><button id="gpsClose">Close</button><button id="gpsRetry" class="primary">Try again</button></div>
 </div>
 
 <div class="toast" id="toast"></div>
@@ -233,9 +248,31 @@ function showGps(a) {
   document.querySelector("#gps .dot").style.background = c;
   $("gpsTxt").textContent = `±${Math.round(a)} m`;
 }
-function startGps() {
+let watchId = null, gpsDenied = false;
+function gpsHelp(why) {
+  $("gpsWhy").textContent = why;
+  closeSheets(); $("gpsSheet").classList.add("on");
+}
+function gpsFail(e) {
+  const dot = document.querySelector("#gps .dot");
+  dot.style.background = "var(--bad)";
+  if (e.code === 1) {
+    gpsDenied = true;
+    $("gpsTxt").textContent = "GPS off · tap";
+    gpsHelp("Your iPhone is blocking location for this app, so it can't place pins. Fix it in Settings:");
+  } else if (!fixes.length) {
+    $("gpsTxt").textContent = e.code === 3 ? "Searching…" : "No fix · tap";
+  }
+}
+function startGps(fromTap) {
   if (!navigator.geolocation) { $("gpsTxt").textContent = "No GPS"; return; }
-  navigator.geolocation.watchPosition(p => {
+  if (!window.isSecureContext) { gpsHelp("Location only works over https. Open the https:// address."); return; }
+  if (watchId !== null) navigator.geolocation.clearWatch(watchId);
+  gpsDenied = false;
+  $("gpsTxt").textContent = "GPS…";
+  const opts = { enableHighAccuracy: true, maximumAge: 0, timeout: 30000 };
+  const onFix = p => {
+    gpsDenied = false;
     const f = { y: p.coords.latitude, x: p.coords.longitude, a: p.coords.accuracy, t: Date.now() };
     fixes.push(f); fixes = fixes.filter(q => f.t - q.t < 12000);
     showGps(f.a);
@@ -245,12 +282,15 @@ function startGps() {
       me = L.circleMarker(ll, { radius: 7, weight: 3, color: "#fff", fillColor: "#2a6fd6", fillOpacity: 1, interactive: false }).addTo(map);
     } else { me.setLatLng(ll); meCircle.setLatLng(ll).setRadius(f.a); }
     if (!followed) { map.setView(ll, 18); followed = true; }
-  }, e => {
-    $("gpsTxt").textContent = e.code === 1 ? "GPS blocked" : "No fix";
-    document.querySelector("#gps .dot").style.background = "var(--bad)";
-    if (e.code === 1) toast("Location is off for this app. Turn it on in Settings > Privacy > Location Services.", 5000);
-  }, { enableHighAccuracy: true, maximumAge: 0, timeout: 30000 });
+  };
+  // A one-off request first: iOS is more willing to show the permission prompt for it, especially after a tap.
+  navigator.geolocation.getCurrentPosition(onFix, gpsFail, opts);
+  watchId = navigator.geolocation.watchPosition(onFix, gpsFail, opts);
+  if (fromTap) toast("Asking for location…");
 }
+$("gps").onclick = () => startGps(true);
+$("gpsRetry").onclick = () => { $("gpsSheet").classList.remove("on"); startGps(true); };
+$("gpsClose").onclick = () => $("gpsSheet").classList.remove("on");
 function bestFix() {
   // Best reading from the last 3 seconds only, so a fix from 20 m back up the street never wins.
   if (!fixes.length) return null;
@@ -293,7 +333,11 @@ const pinIcon = L.divIcon({ className: "", html: '<div style="width:26px;height:
 
 $("logBtn").onclick = () => {
   const f = bestFix();
-  if (!f) { toast("No GPS fix yet. Give it a few seconds outside."); return; }
+  if (!f) {
+    if (watchId === null) { startGps(true); return; }
+    if (gpsDenied) { gpsHelp("Location is blocked, so there's no position to pin. Fix it in Settings:"); return; }
+    toast("No GPS fix yet. Give it a few seconds outside."); return;
+  }
   if (f.a > 15) toast(`GPS is only ±${Math.round(f.a)} m. Drag the pin to the trunk if you can see it.`, 3500);
   openLog({ uuid: uid8(), walk: walk.id, status: "new", tid: null, y: f.y, x: f.x, acc: Math.round(f.a * 10) / 10, species: "", note: "", file: null, isNew: true });
 };
@@ -430,7 +474,7 @@ function closeLog() {
   if (pin) { map.removeLayer(pin); pin = null; }
   cur = null; highlightBase();
 }
-function closeSheets() { $("walkSheet").classList.remove("on"); }
+function closeSheets() { $("walkSheet").classList.remove("on"); $("gpsSheet").classList.remove("on"); }
 
 // ------------------------------------------------------------------ walk panel
 $("walkBtn").onclick = () => { if ($("logSheet").classList.contains("on")) return; openWalk(); };
@@ -533,7 +577,13 @@ $("expPho").onclick = async () => {
   await ensureWalk();
   await loadBase();
   await refresh();
-  startGps();
+  // Ask for location on a tap unless it's already granted. iOS home-screen apps
+  // can silently refuse a request made at page load, and then remember the refusal.
+  let state = "prompt";
+  try { state = (await navigator.permissions.query({ name: "geolocation" })).state; } catch (e) {}
+  if (state === "granted") startGps();
+  else if (state === "denied") gpsFail({ code: 1 });
+  else { $("gpsTxt").textContent = "Tap for GPS"; document.querySelector("#gps .dot").style.background = "var(--warn)"; toast("Tap “Tap for GPS” at the top to turn on location.", 4000); }
   if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
 })();
 </script>
