@@ -58,6 +58,10 @@ textarea{min-height:60px;resize:vertical}
 .help{font-size:14px;color:var(--mut);margin:6px 0}
 .toast{position:fixed;left:50%;transform:translateX(-50%);top:calc(env(safe-area-inset-top) + 70px);background:rgba(0,0,0,.85);color:#fff;padding:10px 16px;border-radius:20px;z-index:2000;font-size:15px;display:none;max-width:90vw;text-align:center}
 .legend{font-size:12px;color:var(--mut);margin-top:10px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button{flex:0 0 auto;padding:9px 13px;border-radius:18px;font-weight:600;font-size:15px}
+.chips button.on{background:var(--g);color:#fff}
+.was{text-transform:none;letter-spacing:0;color:var(--old)}
 .sw{display:inline-block;width:10px;height:10px;border-radius:50%;margin:0 4px 0 10px;vertical-align:0}
 </style>
 </head>
@@ -90,8 +94,23 @@ textarea{min-height:60px;resize:vertical}
   <input type="text" id="species" list="spList" placeholder="Leave blank if not sure" autocomplete="off" autocapitalize="words">
   <datalist id="spList"></datalist>
   <div class="row" id="sameRow" style="display:none;margin-top:6px"><button id="sameBtn"></button></div>
+  <div id="goneBox" style="display:none">
+    <label class="l">Is the tree still there?</label>
+    <div class="chips" data-k="removed"></div>
+  </div>
+  <div id="detailBox">
+    <label class="l">Condition <span class="was" id="was_condition"></span></label>
+    <div class="chips" data-k="condition"></div>
+    <label class="l">Trunk width at chest height <span class="was" id="was_dbh"></span></label>
+    <div class="chips" data-k="dbh"></div>
+    <label class="l">Work needed</label>
+    <div class="chips" data-k="maintenance"></div>
+    <label class="l">Needs an arborist to look?</label>
+    <div class="chips" data-k="consult"></div>
+  </div>
+  <p class="help">Tap again to clear. Leave anything blank you didn't check.</p>
   <label class="l">Note</label>
-  <textarea id="note" placeholder="Condition, stake, staff tag, anything"></textarea>
+  <textarea id="note" placeholder="Stake, staff tag, damage, anything else"></textarea>
   <label class="l">Photo</label>
   <div class="row" style="margin-top:0">
     <button id="photoBtn">📷 Take photo</button>
@@ -125,7 +144,7 @@ textarea{min-height:60px;resize:vertical}
   <div id="otherWalks"></div>
   <div class="legend">Map key:<span class="sw" style="background:var(--new)"></span>new<span class="sw" style="background:var(--old)"></span>2014 re-checked<span class="sw" style="background:#7a8b6f"></span>2014 tree<span class="sw" style="border:2px solid #999;background:#fff"></span>2014 vacant site</div>
   <div class="row"><button id="closeWalk">Close</button></div>
-  <p class="help" style="text-align:center">App version 5</p>
+  <p class="help" style="text-align:center">App version 6</p>
 </div>
 
 <!-- GPS help -->
@@ -149,7 +168,17 @@ textarea{min-height:60px;resize:vertical}
 <script src="leaflet.js"></script>
 <script>
 "use strict";
-const APP_VERSION = 5;
+const APP_VERSION = 6;
+// Tap fields. Stored values are the State inventory's own spellings, so walk files
+// go straight into the GeoPackage and back to the State's layer with no translation.
+const PICKS = {
+  removed:     [["No", "Still there"], ["Yes", "Gone (removed or stump)"]],
+  condition:   [["GOOD", "Good"], ["FAIR", "Fair"], ["POOR", "Poor"], ["DEAD", "Dead"]],
+  dbh:         [['0-3"', '0-3"'], ['3-6"', '3-6"'], ['6-12"', '6-12"'], ['12-18"', '12-18"'], ['18-24"', '18-24"'],
+                ['24-30"', '24-30"'], ['30-36"', '30-36"'], ['36-42"', '36-42"'], ['42+"', '42+"']],
+  maintenance: [["NONE", "None"], ["PRUNE", "Prune"], ["INSPECT", "Inspect"], ["REMOVE", "Remove"]],
+  consult:     [["Yes", "Yes"], ["No", "No"]],
+};
 // ------------------------------------------------------------------ storage (IndexedDB)
 const DB = (() => {
   let db;
@@ -235,6 +264,36 @@ async function loadBase() {
   }
   const names = [...species.keys()].map(title).sort();
   $("spList").innerHTML = names.map(n => `<option value="${esc(n)}">`).join("");
+  for (const s of species.keys()) SPMAP.set(spKey(s), s);
+}
+// "Crab Apple", "crabapple" and "CRABAPPLE" all save as the State's "CRABAPPLE".
+const SPMAP = new Map();
+const spKey = s => String(s || "").toUpperCase().replace(/[^A-Z]/g, "");
+function stateSpecies(s) {
+  s = (s || "").trim();
+  if (!s) return "";
+  return SPMAP.get(spKey(s)) || s.toUpperCase().replace(/\s+/g, " ");
+}
+
+// ------------------------------------------------------------------ tap fields
+for (const box of document.querySelectorAll(".chips[data-k]")) {
+  const k = box.dataset.k;
+  box.innerHTML = PICKS[k].map(([v, lab]) => `<button type="button" data-v="${esc(v)}">${esc(lab)}</button>`).join("");
+  for (const b of box.querySelectorAll("button")) b.onclick = () => {
+    cur[k] = cur[k] === b.dataset.v ? null : b.dataset.v;     // tap again to clear
+    renderPicks();
+  };
+}
+function renderPicks() {
+  for (const box of document.querySelectorAll(".chips[data-k]"))
+    for (const b of box.querySelectorAll("button"))
+      b.classList.toggle("on", cur[box.dataset.k] === b.dataset.v);
+  const old = cur.status === "old";
+  $("goneBox").style.display = old ? "block" : "none";
+  $("detailBox").style.display = old && cur.removed === "Yes" ? "none" : "block";
+  const b = old && cur.tid && BASE.find(q => q.tid === cur.tid);
+  $("was_condition").textContent = b && b.c ? `2014: ${title(b.c)}` : "";
+  $("was_dbh").textContent = b && b.d ? `2014: ${b.d}` : "";
 }
 function baseLabel(b) {
   if (b.c === "VACANT") return `Vacant site${b.st ? ", " + (b.hn ? b.hn + " " : "") + b.st : ""}`;
@@ -375,7 +434,7 @@ async function openLog(t) {
   closeSheets();
   $("logTitle").textContent = t.isNew ? "Log a tree" : "Edit tree";
   $("delRow").style.display = t.isNew ? "none" : "flex";
-  $("species").value = t.species || "";
+  $("species").value = title(t.species) || "";
   $("note").value = t.note || "";
   photoChanged = false;
   photoBlob = t.file ? await DB.get("photos", t.file) : null;
@@ -415,6 +474,7 @@ function renderLog() {
       $("sameBtn").onclick = () => { $("species").value = title(b.sp); };
     } else $("sameRow").style.display = "none";
   } else $("sameRow").style.display = "none";
+  renderPicks();
   highlightBase();
 }
 let hl = null;
@@ -431,7 +491,7 @@ function onBaseTap(b) {
   if (b.c === "VACANT") { toast("That's a 2014 vacant site. Log a tree there as new."); return; }
   selectOld(b.tid);
 }
-$("tNew").onclick = () => { cur.status = "new"; cur.tid = null; renderLog(); };
+$("tNew").onclick = () => { cur.status = "new"; cur.tid = null; cur.removed = null; renderLog(); };
 $("tOld").onclick = () => {
   cur.status = "old";
   if (!cur.tid) { const n = nearest(cur.y, cur.x, 1); if (n.length && n[0].m <= 8) cur.tid = n[0].b.tid; }
@@ -474,8 +534,10 @@ function photoName(d = new Date()) {
 
 $("saveBtn").onclick = async () => {
   if (cur.status === "old" && !cur.tid) { toast("Pick which 2014 tree, or switch to New tree."); return; }
-  cur.species = $("species").value.trim();
+  cur.species = stateSpecies($("species").value);
   cur.note = $("note").value.trim();
+  if (cur.status !== "old") cur.removed = null;
+  if (cur.removed === "Yes") cur.condition = cur.dbh = cur.maintenance = cur.consult = null;
   if (photoChanged) {
     if (cur.file) await DB.del("photos", cur.file);
     cur.file = null;
@@ -518,7 +580,7 @@ async function openWalk() {
     const li = document.createElement("li");
     const b = t.tid && BASE.find(q => q.tid === t.tid);
     li.innerHTML = `<span class="tag ${t.status}">${t.status === "new" ? "NEW" : "2014"}</span>
-      <span class="t"><div><b>${esc(t.species || "Species not set")}</b></div><div><small>${esc(t.note || (b ? (b.hn ? b.hn + " " : "") + (b.st || "") : ""))}</small></div></span>`;
+      <span class="t"><div><b>${esc(title(t.species) || "Species not set")}</b>${t.removed === "Yes" ? " · gone" : t.condition ? " · " + esc(title(t.condition)) : ""}${t.dbh ? " · " + esc(t.dbh) : ""}</div><div><small>${esc(t.note || (b ? (b.hn ? b.hn + " " : "") + (b.st || "") : ""))}</small></div></span>`;
     if (t.file) {
       const ph = await DB.get("photos", t.file);
       if (ph) { const im = document.createElement("img"); im.src = URL.createObjectURL(ph); li.appendChild(im); }
@@ -555,8 +617,13 @@ async function buildGeoJSON() {
       geometry: { type: "Point", coordinates: [r7(t.x), r7(t.y)] },
       properties: {
         uuid: t.uuid,
-        label: (t.status === "new" ? "New tree" : "2014 tree") + (t.note ? ": " + t.note : ""),
-        species: t.species || null,
+        label: (t.status === "new" ? "New tree" : "2014 tree") + (t.removed === "Yes" ? ": gone" : "") + (t.note ? ": " + t.note : ""),
+        species: t.species ? stateSpecies(t.species) : null,
+        condition: t.condition || null,
+        dbh: t.dbh || null,
+        maintenance: t.maintenance || null,
+        consult: t.consult || null,
+        removed: t.status === "old" ? (t.removed || null) : null,
         date: t.date,
         file: t.file || null,
         status: t.status,
