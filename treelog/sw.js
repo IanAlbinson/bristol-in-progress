@@ -1,5 +1,5 @@
 // Bristol Tree Log service worker: keeps the app and viewed map tiles available offline.
-const APP = "treelog-app-v5";
+const APP = "treelog-app-v6";
 const TILES = "treelog-tiles-v1";
 const SHELL = ["./", "index.html", "leaflet.js", "leaflet.css", "trees2014.json",
                "manifest.webmanifest", "icon-180.png", "icon-512.png"];
