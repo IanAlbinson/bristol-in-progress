@@ -292,6 +292,10 @@
   .draftflag{display:inline-block;font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);border:1px solid var(--accent);border-radius:3px;padding:1px 6px;margin-left:8px}
   @media (max-width:820px){.thanks{grid-template-columns:repeat(2,minmax(0,1fr))}}
   @media (max-width:520px){.thanks{grid-template-columns:1fr}}
+  .thanks .grp2.vol{grid-column:1/-1}
+  .thanks .vol ul{columns:4;column-gap:32px}
+  @media (max-width:820px){.thanks .vol ul{columns:3}}
+  @media (max-width:520px){.thanks .vol ul{columns:2;column-gap:20px}}
   .tabbar{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--ground);
     margin:30px 0 0;padding:10px 0;border-top:2px solid var(--ink);border-bottom:1px solid var(--rule-strong)}
   .tablist{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
@@ -805,6 +809,7 @@
     <div class="grp2"><h3>Efficiency programs</h3><ul><li>Emily Eckert, <span>Efficiency Vermont</span></li><li>Matt Sharpe, <span>Efficiency Vermont</span></li><li>Eli Pereira, <span>Green Mountain Power</span></li></ul></div>
     <div class="grp2"><h3>Regional planning <span class="who hh">Holley Hall</span></h3><ul><li>Jolyon Larson, <span>Addison County Regional Planning Commission</span></li></ul></div>
     <div class="grp2"><h3>Flooring and grounds <span class="who lml">Library</span></h3><ul><li>David Babcock, <span>Babcock's Vermont Carpet Gallery</span></li><li>Dawn Crane, <span>Rice Lumber</span></li><li>Ed Burke, <span>Rocky Dale Gardens</span></li></ul></div>
+    <div class="grp2 vol"><h3>Community volunteers <span class="who lml">Library</span></h3><ul><li>Adam Aguirre</li><li>Ian Albinson</li><li>Betsy Almeter</li><li>Bob Almeter</li><li>Linda Brown</li><li>Brad Cameron</li><li>Paula Chadwick</li><li>Scott Chadwick</li><li>Linus Chadwick</li><li>Simon Chadwick</li><li>Fran Cook</li><li>Deborah Cossaart</li><li>Xusana Davis</li><li>Ron Dendas</li><li>Sandy Desorda</li><li>Caroline Dunham</li><li>Katherine Fanelli</li><li>Ruth Farmer</li><li>Abigail Frizzel</li><li>Susan Folino</li><li>Dave Giese</li><li>Jenny Griffith</li><li>Brighton Guilbeault</li><li>Nancy Hansech</li><li>Patty Heather-Lea</li><li>Lily Hinrichsen</li><li>Patti Hunt</li><li>Lexie Kensington</li><li>Christina Koliander</li><li>Jo Lafontaine</li><li>Molly Laurent</li><li>Pam Laurent</li><li>Tom LeClair</li><li>Beth Morrisey</li><li>Allison Pouliot</li><li>Todd Quackenbush</li><li>Benjamin Riordan</li><li>Eleanor Riordan</li><li>Russ Rueger</li><li>Glenn Schaef</li><li>Pat Sharpe</li><li>Inga Twyman</li><li>Anne Wallace</li><li>Patti Welch</li><li>Nancy Wilson</li></ul></div>
   </div>
 
     <div class="pnext"><button type="button" data-goto="timeline">Next: Timeline <span aria-hidden="true">&rarr;</span></button></div>
