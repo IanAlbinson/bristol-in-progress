@@ -264,6 +264,10 @@
   .draftflag{display:inline-block;font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);border:1px solid var(--accent);border-radius:3px;padding:1px 6px;margin-left:8px}
   @media (max-width:820px){.thanks{grid-template-columns:repeat(2,minmax(0,1fr))}}
   @media (max-width:520px){.thanks{grid-template-columns:1fr}}
+  .thanks .grp2.vol{grid-column:1/-1}
+  .thanks .vol ul{columns:4;column-gap:32px}
+  @media (max-width:820px){.thanks .vol ul{columns:3}}
+  @media (max-width:520px){.thanks .vol ul{columns:2;column-gap:20px}}
   .firms{columns:2 280px;column-gap:36px;margin-top:16px;padding:0;list-style:none}
   .firms li{break-inside:avoid;padding:8px 0;border-top:1px solid var(--rule);font-size:15px}
   .firms li span{display:block;font-size:13.5px;color:var(--ink-2)}
@@ -785,7 +789,7 @@
   <h2 class="sec">Thank you <span>Draft list<span class="draftflag">Under review</span></span></h2>
   <p class="note" style="margin-top:18px"><b>A project like this takes a lot of people.</b> Thank you to everyone who planned, built, tested, funded, inspected and put up with the work.</p>
   <div class="thanks">
-    <div class="grp2"><h3>Library staff</h3><ul><li>Katie Male-Riordan, <span>Library Director</span></li><li>Jen Lazar</li><li>Rebekah Cameron</li><li>Jill Quackenbush</li><li>Gail Creeksong</li><li>Jane Ploughman</li><li>Lily Weaver</li><li>Marita Schine</li><li>Moth Nasta</li></ul></div>
+    <div class="grp2"><h3>Library staff</h3><ul><li>Katie Male-Riordan, <span>Library Director</span></li><li>Jen Lazar</li><li>Rebekah Cameron</li><li>Jill Quackenbush</li><li>Gail Creeksong</li><li>Jane Ploughman</li><li>Lily Weaver</li><li>Marita Schine</li></ul></div>
     <div class="grp2"><h3>Library Board of Trustees</h3><ul><li>Vicki Coyle</li><li>Sophie Pickens</li><li>Peter Hewitt</li><li>Kenneth Johnson</li><li>Elizabeth Guilbeault</li><li>Darren Klinefelter</li><li>Scott Kluever</li></ul></div>
     <div class="grp2"><h3>Town staff</h3><ul><li>Greg Faust, <span>Town Administrator</span></li><li>Freeda Powers, <span>Grant Administrator</span></li><li>Sharon Lucia, <span>Town Clerk and Treasurer</span></li><li>Kris Perlee, <span>Assistant Clerk and Treasurer</span></li><li>AZ Larsen, <span>Planning and Zoning Administrator</span></li></ul></div>
     <div class="grp2"><h3>Selectboard</h3><ul><li>Ian Albinson</li><li>Joel Bouvier</li><li>Peeker Heffernan</li><li>Michelle Perlee</li><li>Jessica Teets</li></ul></div>
@@ -793,6 +797,7 @@
     <div class="grp2"><h3>Vermont Department of Libraries</h3><ul><li>Catherine Delneo, <span>State Librarian</span></li><li>Tom McMurdo, <span>Assistant State Librarian</span></li><li>Jessica Leal</li><li>Abe Koffman</li></ul></div>
     <div class="grp2"><h3>Flooring and grounds</h3><ul><li>David Babcock, <span>Babcock's Vermont Carpet Gallery</span></li><li>Dawn Crane, <span>Rice Lumber</span></li><li>Ed Burke, <span>Rocky Dale Gardens</span></li></ul></div>
     <div class="grp2"><h3>Efficiency programs</h3><ul><li>Emily Eckert, <span>Efficiency Vermont</span></li><li>Matt Sharpe, <span>Efficiency Vermont</span></li><li>Eli Pereira, <span>Green Mountain Power</span></li></ul></div>
+    <div class="grp2 vol"><h3>Community volunteers</h3><ul><li>Adam Aguirre</li><li>Ian Albinson</li><li>Betsy Almeter</li><li>Bob Almeter</li><li>Linda Brown</li><li>Brad Cameron</li><li>Paula Chadwick</li><li>Scott Chadwick</li><li>Linus Chadwick</li><li>Simon Chadwick</li><li>Fran Cook</li><li>Deborah Cossaart</li><li>Xusana Davis</li><li>Ron Dendas</li><li>Sandy Desorda</li><li>Caroline Dunham</li><li>Katherine Fanelli</li><li>Ruth Farmer</li><li>Abigail Frizzel</li><li>Susan Folino</li><li>Dave Giese</li><li>Jenny Griffith</li><li>Brighton Guilbeault</li><li>Nancy Hansech</li><li>Patty Heather-Lea</li><li>Lily Hinrichsen</li><li>Patti Hunt</li><li>Lexie Kensington</li><li>Christina Koliander</li><li>Jo Lafontaine</li><li>Molly Laurent</li><li>Pam Laurent</li><li>Tom LeClair</li><li>Beth Morrisey</li><li>Allison Pouliot</li><li>Todd Quackenbush</li><li>Benjamin Riordan</li><li>Eleanor Riordan</li><li>Russ Rueger</li><li>Glenn Schaef</li><li>Pat Sharpe</li><li>Inga Twyman</li><li>Anne Wallace</li><li>Patti Welch</li><li>Nancy Wilson</li></ul></div>
   </div>
 
 
@@ -1310,7 +1315,7 @@ const P = {
   lb.addEventListener("touchstart", e => { tx = e.touches[0].clientX; }, {passive:true});
   lb.addEventListener("touchend", e => { if (tx == null) return; const dx = e.changedTouches[0].clientX - tx; if (Math.abs(dx) > 40) show(cur + (dx < 0 ? 1 : -1)); tx = null; });
 
-  $("#asof").textContent = "Record checked through " + fmtL(P.asof) + " · page updated November 24, 2026";
+  $("#asof").textContent = "Record checked through " + fmtL(P.asof) + " · page updated December 10, 2026";
 })();
 </script>
 
