@@ -1,0 +1,1237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Draft &middot; Preparing Holley Hall and Lawrence Memorial Library for Bristol&rsquo;s Next Chapter &middot; Bristol, In Progress</title>
+<meta name="description" content="How Bristol renovated Holley Hall and the Lawrence Memorial Library in 2026: what was done, what went wrong, what it cost and what is still open.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Public+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+  :root{
+    color-scheme:light;
+    --ground:#f9f9f7; --surface:#ffffff;
+    --ink:#0b0b0b; --ink-2:#52514e; --muted:#898781;
+    --rule:#e1e0d9; --rule-strong:#c3c2b7;
+    --accent:#eb6834; --signal:#2a78d6; --live:#1baf7a;
+    --hh:#2a78d6; --lml:#1baf7a;
+    --bar:#2a78d6; --bar-2:#8fb6e4; --inert:#c3c2b7; --track:#eeede7;
+    --display:"Newsreader",Georgia,"Times New Roman",serif;
+    --body:"Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+    --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      color-scheme:dark;
+      --ground:#0d0d0d; --surface:#1a1a19;
+      --ink:#ffffff; --ink-2:#c3c2b7; --muted:#898781;
+      --rule:#2c2c2a; --rule-strong:#3d3d3a;
+      --accent:#e5713f; --signal:#3987e5; --live:#22b581;
+      --hh:#5b9ceb; --lml:#22b581;
+      --bar:#5b9ceb; --bar-2:#33587f; --inert:#4a4a46; --track:#262624;
+    }
+  }
+  :root[data-theme="dark"]{
+    color-scheme:dark;
+    --ground:#0d0d0d; --surface:#1a1a19;
+    --ink:#ffffff; --ink-2:#c3c2b7; --muted:#898781;
+    --rule:#2c2c2a; --rule-strong:#3d3d3a;
+    --accent:#e5713f; --signal:#3987e5; --live:#22b581;
+    --hh:#5b9ceb; --lml:#22b581;
+    --bar:#5b9ceb; --bar-2:#33587f; --inert:#4a4a46; --track:#262624;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--ground);color:var(--ink);font-family:var(--body);
+    font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 26px 92px}
+  a{color:inherit}
+  a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--signal);outline-offset:3px;border-radius:2px}
+  img{max-width:100%}
+
+  /* masthead */
+  .masthead{padding:44px 0 0;display:flex;flex-direction:column;gap:20px}
+  .kicker{font-family:var(--mono);font-size:11.5px;font-weight:500;letter-spacing:.13em;
+    text-transform:uppercase;color:var(--muted);display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+  .kicker .dot{width:5px;height:5px;border-radius:50%;background:var(--accent);display:inline-block}
+  .kicker a{color:var(--muted);text-decoration:none;border-bottom:1px solid var(--rule-strong)}
+  .kicker a:hover{color:var(--ink)}
+  h1{font-family:var(--display);font-weight:400;font-size:clamp(38px,7vw,64px);line-height:1.03;
+    letter-spacing:-.02em;margin:0;text-wrap:balance}
+  h1 em{font-style:italic}
+  .standfirst{font-family:var(--display);font-size:clamp(18px,2.4vw,21px);line-height:1.5;
+    color:var(--ink-2);max-width:38em;margin:0}
+  .notice{display:flex;gap:14px;align-items:flex-start;border-top:2px solid var(--ink);
+    border-bottom:1px solid var(--rule);padding:16px 0 18px;margin-top:6px}
+  .notice .flag{font-family:var(--mono);font-size:10.5px;font-weight:500;letter-spacing:.1em;
+    text-transform:uppercase;color:var(--accent);padding-top:3px;white-space:nowrap}
+  .notice p{margin:0;font-size:14.5px;line-height:1.55;color:var(--ink-2);max-width:56em}
+
+  /* hero pair */
+  .hero{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:30px}
+  .hero figure{margin:0;position:relative}
+  .hero button{padding:0;border:0;background:var(--track);cursor:zoom-in;display:block;width:100%;
+    aspect-ratio:4/3;border-radius:4px;overflow:hidden}
+  .hero img{width:100%;height:100%;object-fit:cover;display:block}
+  .hero figcaption{display:flex;gap:8px;align-items:baseline;margin-top:8px;font-size:14px;color:var(--ink-2)}
+  .hero figcaption b{font-weight:600;color:var(--ink)}
+
+  .who{display:inline-flex;align-items:center;gap:7px;font-family:var(--mono);font-size:10.5px;
+    font-weight:500;letter-spacing:.1em;text-transform:uppercase;white-space:nowrap}
+  .who::before{content:"";width:9px;height:9px;border-radius:50%;background:currentColor}
+  .who.hh{color:var(--hh)} .who.lml{color:var(--lml)}
+
+  /* stats */
+  .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
+    gap:0;margin:34px 0 4px;border-top:1px solid var(--rule)}
+  .stat{border-bottom:1px solid var(--rule);padding:16px 20px 16px 0}
+  .stat .n{font-family:var(--display);font-size:34px;font-weight:400;line-height:1.05;
+    letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+  .stat .l{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;
+    color:var(--accent);margin-top:6px}
+  .stat .sub2{font-size:13px;color:var(--ink-2);margin-top:3px;line-height:1.45}
+
+  h2.sec{font-family:var(--body);font-size:13px;font-weight:700;letter-spacing:.11em;
+    text-transform:uppercase;margin:60px 0 0;border-bottom:1px solid var(--rule-strong);
+    padding-bottom:9px;display:flex;align-items:baseline;justify-content:space-between;
+    gap:16px;flex-wrap:wrap}
+  h2.sec span{font-family:var(--mono);font-size:11.5px;font-weight:400;letter-spacing:.02em;
+    text-transform:none;color:var(--muted)}
+  .svc{list-style:none;margin:18px 0 0;padding:0;border-top:2px solid var(--ink)}
+  .svc li{display:grid;grid-template-columns:112px minmax(0,1fr);gap:12px;padding:9px 0;border-bottom:1px solid var(--rule);font-size:15px;line-height:1.5}
+  .svc .dd{font-family:var(--mono);font-size:11px;color:var(--muted);padding-top:3px;letter-spacing:.03em}
+  .svc .st{font-family:var(--mono);font-size:10px;color:var(--signal);letter-spacing:.08em;text-transform:uppercase;margin-left:6px}
+  h3.sub{font-family:var(--display);font-weight:400;font-size:23px;margin:38px 0 0;letter-spacing:-.01em}
+
+  .ctbl td:first-child{font-family:var(--body);font-size:14.5px;letter-spacing:0;text-transform:none;color:var(--ink);width:auto;padding-top:11px}
+  .ctbl .num{text-align:right;font-variant-numeric:tabular-nums;font-family:var(--mono);font-size:13px;white-space:nowrap}
+  .ctbl tr.tot td{font-weight:700;border-top:1px solid var(--ink)}
+  .ctx{margin:8px 0 0;font-size:14px;color:var(--ink-2)}
+  .ctbl tr.grp td{font-family:var(--mono);font-size:10.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);padding-top:16px}
+  .pend{font-family:var(--mono);font-size:11.5px;color:var(--muted)}
+  .prose{max-width:40em}
+  .prose p{margin:18px 0 0;font-size:16.5px;line-height:1.65}
+  .note{border-left:2px solid var(--accent);padding:12px 0 12px 16px;margin:22px 0 4px;
+    font-size:14.5px;line-height:1.55;color:var(--ink-2);max-width:70em}
+  .note b{color:var(--ink)}
+
+  /* chapter openers */
+  .chapter{margin-top:84px;border-top:2px solid var(--ink);padding-top:22px;display:grid;
+    grid-template-columns:auto 1fr;gap:6px 22px;align-items:baseline}
+  .chapter .num{font-family:var(--display);font-size:64px;line-height:.9;color:var(--muted);grid-row:span 2}
+  .chapter h2{font-family:var(--display);font-weight:400;font-size:clamp(30px,5vw,44px);line-height:1.08;
+    letter-spacing:-.015em;margin:0}
+  .chapter h2 em{font-style:italic}
+  .chapter .who{margin-top:4px}
+
+  /* glance table */
+  .tbl{overflow-x:auto;margin-top:18px}
+  table{border-collapse:collapse;width:100%;font-size:14.5px;min-width:620px}
+  th{font-family:var(--mono);font-size:10.5px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;
+    color:var(--muted);text-align:left;padding:8px 18px 8px 0;border-bottom:1px solid var(--rule-strong);vertical-align:bottom}
+  td{padding:11px 18px 11px 0;border-bottom:1px solid var(--rule);vertical-align:top;line-height:1.5}
+  td:first-child{font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);width:130px;padding-top:13px}
+  td .fig{font-family:var(--mono);font-size:13px;font-variant-numeric:tabular-nums;color:var(--ink)}
+
+  /* before / after */
+  .cmp{position:relative;margin-top:22px;aspect-ratio:4/3;max-height:640px;width:100%;border-radius:4px;
+    overflow:hidden;background:var(--track);user-select:none;-webkit-user-select:none;touch-action:pan-y}
+  .cmp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
+  .cmp .bf{clip-path:inset(0 calc(100% - var(--p,50%)) 0 0)}
+  .cmp .line{position:absolute;top:0;bottom:0;left:var(--p,50%);width:2px;margin-left:-1px;background:#fff;
+    box-shadow:0 0 0 1px rgba(0,0,0,.25);pointer-events:none}
+  .cmp .knob{position:absolute;top:50%;left:var(--p,50%);width:42px;height:42px;margin:-21px 0 0 -21px;
+    border-radius:50%;background:#fff;color:#111;display:flex;align-items:center;justify-content:center;
+    font-size:18px;box-shadow:0 1px 6px rgba(0,0,0,.35);pointer-events:none;font-family:var(--body)}
+  .cmp .lab{position:absolute;top:12px;font-family:var(--mono);font-size:10.5px;font-weight:500;letter-spacing:.1em;
+    text-transform:uppercase;color:#fff;background:rgba(0,0,0,.55);padding:4px 8px;border-radius:3px;pointer-events:none}
+  .cmp .lab.l{left:12px} .cmp .lab.r{right:12px}
+  .cmp input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+  .cmp:has(input:focus-visible){outline:2px solid var(--signal);outline-offset:3px}
+  .cmpcap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:8px;
+    font-family:var(--mono);font-size:11px;letter-spacing:.04em;color:var(--muted)}
+
+  /* photo strip */
+  .strip{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(230px,30%);gap:12px;overflow-x:auto;
+    scroll-snap-type:x mandatory;padding:4px 0 12px;margin-top:20px;overscroll-behavior-x:contain}
+  .strip figure{margin:0;scroll-snap-align:start}
+  .strip button{padding:0;border:0;background:var(--track);cursor:zoom-in;display:block;width:100%;
+    aspect-ratio:4/3;border-radius:4px;overflow:hidden}
+  .strip img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .2s}
+  .strip button:hover img{transform:scale(1.03)}
+  .strip figcaption{margin-top:7px;font-size:13.5px;line-height:1.45;color:var(--ink-2)}
+  .strip figcaption .d{display:block;font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;
+    text-transform:uppercase;color:var(--muted);margin-bottom:1px}
+  .striphint{font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;color:var(--muted);margin-top:2px}
+
+  /* bars */
+  .bars{margin-top:18px;max-width:760px}
+  .brow{display:grid;grid-template-columns:minmax(120px,190px) 1fr auto;gap:6px 16px;align-items:center;
+    padding:9px 0;border-top:1px solid var(--rule)}
+  .brow:first-child{border-top:none}
+  .brow .nm{font-size:14.5px;font-weight:600;line-height:1.3}
+  .brow .nm small{display:block;font-weight:400;color:var(--muted);font-family:var(--mono);font-size:11px;letter-spacing:.03em}
+  .brow .tr{height:12px;background:var(--track);border-radius:3px;overflow:hidden}
+  .brow .tr i{display:block;height:100%;background:var(--bar);border-radius:3px}
+  .brow .tr i.soft{background:var(--bar-2)}
+  .brow .tr i.empty{background:repeating-linear-gradient(45deg,var(--inert) 0 3px,transparent 3px 7px)}
+  .brow .v{font-family:var(--mono);font-size:13px;font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+
+  /* PCB rounds */
+  .pcbwrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;margin-top:22px;align-items:start}
+  .rounds{list-style:none;margin:0;padding:0;counter-reset:r}
+  .rounds li{border-top:1px solid var(--rule);padding:14px 0 14px}
+  .rounds .rh{display:flex;justify-content:space-between;gap:12px;align-items:baseline;flex-wrap:wrap}
+  .rounds .rh b{font-family:var(--display);font-weight:400;font-size:21px}
+  .rounds .rh span{font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+  .rounds .meter{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center;margin:8px 0 6px}
+  .rounds .mt{position:relative;height:10px;background:var(--track);border-radius:3px}
+  .rounds .mt i{position:absolute;left:0;top:0;bottom:0;background:var(--accent);border-radius:3px}
+  .rounds .mt s{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--ink);text-decoration:none}
+  .rounds .mv{font-family:var(--mono);font-size:12.5px;white-space:nowrap}
+  .rounds p{margin:0;font-size:14.5px;line-height:1.5;color:var(--ink-2)}
+  .pcbfig{margin:0}
+  .pcbfig button{padding:0;border:0;background:var(--track);cursor:zoom-in;display:block;width:100%;aspect-ratio:4/3;border-radius:4px;overflow:hidden}
+  .pcbfig img{width:100%;height:100%;object-fit:cover;display:block}
+  .pcbfig figcaption{margin-top:8px;font-size:13.5px;color:var(--ink-2);line-height:1.45}
+  .scalekey{font-family:var(--mono);font-size:10.5px;letter-spacing:.05em;color:var(--muted);margin-top:10px}
+
+  /* status */
+  .status{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:0 36px;margin-top:6px}
+  .status ul{list-style:none;margin:0;padding:0}
+  .status li{position:relative;padding:8px 0 8px 22px;border-top:1px solid var(--rule);font-size:15px;line-height:1.5}
+  .status li::before{content:"";position:absolute;left:2px;top:16px;width:8px;height:8px;border-radius:50%;background:var(--live)}
+  .status li.o::before{background:transparent;border:1.5px solid var(--muted);width:7px;height:7px}
+  .status h4{margin:18px 0 4px;font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+
+  /* shared team */
+  .team{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin-top:20px}
+  .card{background:var(--surface);border:1px solid var(--rule);border-radius:6px;padding:16px 18px}
+  .card h4{margin:0 0 6px;font-size:15px}
+  .card p{margin:0;font-size:14px;line-height:1.55;color:var(--ink-2)}
+  .card .who{margin-bottom:8px}
+
+  /* timeline */
+  .tlkey{display:flex;gap:18px;flex-wrap:wrap;margin-top:16px}
+  .tl{margin:18px 0 0;padding:0;list-style:none;border-left:1px solid var(--rule-strong)}
+  .tl li{position:relative;padding:0 0 18px 26px}
+  .tl li::before{content:"";position:absolute;left:-6px;top:7px;width:11px;height:11px;border-radius:50%;
+    background:var(--ground);border:2px solid var(--muted)}
+  .tl li.hh::before{background:var(--hh);border-color:var(--hh)}
+  .tl li.lml::before{background:var(--lml);border-color:var(--lml)}
+  .tl li.both::before{background:linear-gradient(90deg,var(--hh) 50%,var(--lml) 50%);border-color:var(--ground);box-shadow:0 0 0 1px var(--rule-strong)}
+  .tl li.fut::before{background:var(--ground);border-style:dashed}
+  .tl li.fut.hh::before{border-color:var(--hh)} .tl li.fut.lml::before{border-color:var(--lml)}
+  .tl li.fut.both::before{background:var(--ground);border-color:var(--muted)}
+  .tl .dt{font-family:var(--mono);font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+  .tl .ev{font-size:15.5px;line-height:1.5;margin-top:2px;max-width:48em}
+  .tl .ev b{font-weight:600}
+
+  .more{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px;margin-top:20px}
+  .more a{display:block;text-decoration:none;background:var(--surface);border:1px solid var(--rule);border-radius:6px;padding:18px 20px}
+  .more a:hover{border-color:var(--rule-strong)}
+  .more h4{margin:6px 0 4px;font-family:var(--display);font-weight:400;font-size:22px}
+  .more p{margin:0;font-size:14px;color:var(--ink-2);line-height:1.5}
+
+  footer{margin-top:72px;border-top:2px solid var(--ink);padding-top:22px;display:flex;flex-direction:column;gap:14px}
+  footer p{margin:0;font-size:12.5px;line-height:1.6;color:var(--ink-2);max-width:none}
+  footer p b{color:var(--ink)}
+  footer .meta{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+
+  /* lightbox */
+  #lb{position:fixed;inset:0;background:rgba(8,8,8,.94);display:none;z-index:50;
+    flex-direction:column;align-items:center;justify-content:center;padding:48px 16px 20px}
+  #lb.on{display:flex}
+  #lb img{max-width:100%;max-height:calc(100vh - 140px);object-fit:contain;border-radius:3px}
+  #lb .cap{color:#e8e7e2;font-size:14.5px;line-height:1.5;margin-top:12px;max-width:60em;text-align:center}
+  #lb .cap b{font-family:var(--mono);font-weight:500;font-size:11px;letter-spacing:.08em;
+    text-transform:uppercase;color:#b5b4ad;display:block;margin-bottom:2px}
+  #lb button{position:absolute;background:rgba(255,255,255,.1);color:#fff;border:0;border-radius:50%;
+    width:44px;height:44px;font-size:22px;line-height:44px;cursor:pointer;font-family:var(--body)}
+  #lb button:hover{background:rgba(255,255,255,.22)}
+  #lb .x{top:12px;right:12px} #lb .pv{left:12px;top:50%} #lb .nx{right:12px;top:50%}
+
+  @media (max-width:760px){
+    .pcbwrap{grid-template-columns:1fr}
+  }
+  @media (max-width:600px){
+    .wrap{padding:0 16px 72px}
+    .hero{grid-template-columns:1fr}
+    .strip{grid-auto-columns:78%}
+    .brow{grid-template-columns:1fr auto}
+    .brow .tr{grid-column:1/-1;grid-row:2}
+    .stat .n{font-size:30px}
+    .chapter .num{font-size:48px}
+  }
+  @media (prefers-reduced-motion: reduce){ .strip img{transition:none} }
+  /* project partners: credits grid */
+  .credits{list-style:none;margin:20px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));column-gap:28px}
+  .credits li{border-top:1px solid var(--rule);margin-top:-1px;padding:14px 0 18px;display:flex;flex-direction:column;gap:12px}
+  .credits .role{font-family:var(--mono);font-size:10.5px;font-weight:500;line-height:1.4;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);min-height:2.8em}
+  .credits .slot{height:72px;display:flex;align-items:center}
+  .credits .nm{font-size:13.5px;color:var(--ink-2);line-height:1.4}
+  .lgo{position:relative;display:inline-block;flex:0 0 auto;max-width:100%}
+  .lgo img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:left center}
+  .lgo .w{display:none}
+  @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .lgo .c{display:none}:root:not([data-theme="light"]) .lgo .w{display:block;opacity:.88}}
+  :root[data-theme="dark"] .lgo .c{display:none} :root[data-theme="dark"] .lgo .w{display:block;opacity:.88}
+  :root[data-theme="light"] .lgo .c{display:block} :root[data-theme="light"] .lgo .w{display:none}
+  @media (max-width:640px){.credits{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:18px}}
+  .firms{columns:2 280px;column-gap:36px;margin-top:16px;padding:0;list-style:none}
+  .firms li{break-inside:avoid;padding:8px 0;border-top:1px solid var(--rule);font-size:15px}
+  .firms li .who{margin-right:10px}
+  .firms li > span:not(.who){display:block;font-size:13.5px;color:var(--ink-2)}
+  /* thank you */
+  .thanks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 32px;margin-top:20px}
+  .thanks .grp2{border-top:1px solid var(--rule);padding:14px 0 16px}
+  .thanks h3{font-family:var(--mono);font-size:10.5px;font-weight:500;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);margin:0 0 8px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+  .thanks ul{list-style:none;margin:0;padding:0}
+  .thanks li{font-size:14.5px;line-height:1.45;padding:3px 0}
+  .thanks li span{color:var(--ink-2);font-size:13px}
+  .draftflag{display:inline-block;font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);border:1px solid var(--accent);border-radius:3px;padding:1px 6px;margin-left:8px}
+  @media (max-width:820px){.thanks{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media (max-width:520px){.thanks{grid-template-columns:1fr}}
+  .thanks .grp2.vol{grid-column:1/-1}
+  .thanks .vol ul{columns:4;column-gap:32px}
+  @media (max-width:820px){.thanks .vol ul{columns:3}}
+  @media (max-width:520px){.thanks .vol ul{columns:2;column-gap:20px}}
+  .tabbar{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--ground);
+    margin:30px 0 0;padding:10px 0;border-top:2px solid var(--ink);border-bottom:1px solid var(--rule-strong)}
+  .tablist{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .tablist::-webkit-scrollbar{display:none}
+  @media (max-width:760px){.tablist{-webkit-mask-image:linear-gradient(90deg,#000 85%,transparent);mask-image:linear-gradient(90deg,#000 85%,transparent);padding-right:28px}}
+  .tablist button{flex:0 0 auto;border:1px solid transparent;background:none;cursor:pointer;font-family:var(--body);
+    font-size:15.5px;font-weight:600;color:var(--ink-2);padding:9px 16px;border-radius:999px;white-space:nowrap;
+    transition:background .15s,color .15s,border-color .15s}
+  .tablist button:hover{color:var(--ink);border-color:var(--rule-strong)}
+  .tablist button[aria-selected="true"]{background:var(--ink);color:var(--ground);border-color:var(--ink)}
+  .tablist button:focus-visible{outline:2px solid var(--signal);outline-offset:2px}
+  .tablist .tc{margin-left:7px;font-family:var(--mono);font-size:11.5px;font-weight:400;opacity:.7}
+  @media (prefers-reduced-motion:reduce){.tablist button{transition:none}}
+  .panel{outline:none;padding-top:8px}
+  .panel > h2.sec:first-child{margin-top:34px}
+  .panel > .hero:first-child{margin-top:28px}
+  .panel > .chapter:first-child,.panel > h2.sec:first-child{margin-top:34px}
+  .pnext{margin-top:48px;border-top:1px solid var(--rule);padding-top:16px;display:flex;justify-content:flex-end}
+  .pnext button{border:1px solid var(--rule-strong);background:var(--surface);color:var(--ink);border-radius:4px;
+    padding:10px 14px;font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;cursor:pointer}
+  .pnext button:hover{border-color:var(--ink)}
+  @media (max-width:760px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+  /* money tab, matched to the library page */
+  #p-money .lede{color:var(--ink-2);margin:18px 0 0;font-size:15.5px}
+  #p-money .srcbar{display:flex;height:38px;border-radius:6px;overflow:hidden;margin-top:26px;background:var(--track)}
+  #p-money .srcbar i{display:block;height:100%}
+  #p-money .srcbar i+i{box-shadow:-2px 0 0 var(--ground)}
+  #p-money .srclab{display:flex;gap:26px;flex-wrap:wrap;margin-top:12px;font-size:14px}
+  #p-money .srclab .k{display:flex;align-items:baseline;gap:8px}
+  #p-money .srclab .sw{width:9px;height:9px;border-radius:2px;flex:0 0 auto;position:relative;top:-1px}
+  #p-money .srclab b{font-variant-numeric:tabular-nums}
+  #p-money .tbl{overflow-x:auto;margin-top:22px;-webkit-overflow-scrolling:touch}
+  #p-money table{width:100%;border-collapse:collapse;font-size:14px;min-width:0}
+  #p-money thead th{text-align:left;padding:0 14px 9px 0;font-family:var(--mono);font-size:10.5px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);white-space:nowrap;border-bottom:1px solid var(--rule-strong)}
+  #p-money thead th.num{text-align:right}
+  #p-money tbody td{padding:10px 14px 10px 0;border-bottom:1px solid var(--rule);vertical-align:top;line-height:1.5}
+  #p-money tbody td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;font-family:var(--body);font-size:14px}
+  #p-money tbody td .sub2{font-size:12.5px;color:var(--muted);margin-top:2px;line-height:1.45}
+  #p-money tbody td.nm{font-weight:600;min-width:170px}
+  #p-money tbody tr.tot td{font-weight:700;border-top:none;border-bottom:2px solid var(--rule-strong)}
+  #p-money tr.grp td{font-family:var(--mono);font-size:10.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);padding-top:16px}
+  #p-money .pend{font-family:var(--mono);font-size:11px;letter-spacing:.04em;color:var(--muted)}
+  #msrc{min-width:640px} #mwho{min-width:720px} #mspend{min-width:640px}
+  #p-money .spbar{position:relative;height:38px;border-radius:6px;background:var(--track);margin-top:30px;display:flex;overflow:visible}
+  #p-money .spbar i{display:block;height:100%}
+  #p-money .spbar i:first-child{border-radius:6px 0 0 6px}
+  #p-money .spbar i+i{box-shadow:-2px 0 0 var(--ground)}
+  #p-money .spbar .mk{position:absolute;top:-8px;bottom:-8px;width:0;border-left:2px solid var(--ink)}
+  #p-money .spbar .mk span{position:absolute;top:-20px;left:6px;white-space:nowrap;font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink)}
+  #p-money .unpriced{margin:14px 0 0;padding:0;list-style:none;max-width:60em}
+  #p-money .unpriced li{border-top:1px solid var(--rule);padding:10px 0;font-size:14.5px;color:var(--ink-2)}
+  #p-money .unpriced li b{color:var(--ink)}
+  #p-money .cost4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:24px}
+  #p-money .cost4 .c{border-top:3px solid var(--ink);padding-top:10px}
+  #p-money .cost4 .c.hl{border-top-color:var(--signal)}
+  #p-money .cost4 .n{font-family:var(--display);font-size:30px;line-height:1.1;font-variant-numeric:tabular-nums}
+  #p-money .cost4 .l{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-top:4px}
+  #p-money .cost4 .s{font-size:13px;color:var(--ink-2);margin-top:4px;line-height:1.4}
+  @media (max-width:640px){#p-money .cost4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  #p-money .ladder{list-style:none;counter-reset:st;margin:14px 0 0;padding:0;max-width:60em}
+  #p-money .ladder li{counter-increment:st;display:grid;grid-template-columns:30px 1fr auto;gap:14px;align-items:baseline;border-top:1px solid var(--rule);padding:14px 0}
+  #p-money .ladder li::before{content:counter(st);font-family:var(--mono);font-size:12px;color:var(--muted)}
+  #p-money .ladder .t{font-size:14.5px;color:var(--ink-2)}
+  #p-money .ladder .r{text-align:right;font-variant-numeric:tabular-nums;font-weight:600;white-space:nowrap;font-size:17px}
+  #p-money .ladder .r small{display:block;font-weight:400;font-size:10.5px;font-family:var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+  @media (max-width:560px){#p-money .ladder li{grid-template-columns:22px 1fr}#p-money .ladder .r{grid-column:2;text-align:left}}
+  #p-money details.vmore{margin-top:28px;border-top:1px solid var(--rule);padding-top:12px}
+  #p-money details.vmore summary{cursor:pointer;font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink)}
+  #p-money details.vmore summary span{color:var(--muted)}
+  #p-money tbody td.who-c{white-space:nowrap}
+  #p-money .tbl tbody td:first-child{font-family:var(--body);font-size:14px;letter-spacing:0;text-transform:none;color:var(--ink);width:auto}
+  #p-money .tbl tbody td.nm:first-child{font-weight:600}
+  #p-money .tbl tbody tr.grp td:first-child{font-family:var(--mono);font-size:10.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+</style>
+
+<style>
+  /* ---------- draft prominence (2026-10-31) ---------- */
+  :root{ --dbar-h:28px; }
+  @media (max-width:760px){ :root{ --dbar-h:25px; } }
+
+  .dbar{
+    position:sticky; top:0; z-index:40;
+    height:var(--dbar-h);
+    background:var(--accent); color:#fff;
+    display:flex; align-items:center;
+    box-shadow:0 1px 0 rgba(0,0,0,.14);
+  }
+  .dbar-in{
+    max-width:1080px; width:100%; margin:0 auto; padding:0 26px;
+    display:flex; align-items:baseline; gap:9px;
+    font-family:var(--mono); font-size:11px; line-height:1.1;
+    letter-spacing:.05em; white-space:nowrap; overflow:hidden;
+  }
+  .dbar-tag{ font-weight:700; letter-spacing:.16em; text-transform:uppercase; }
+  .dbar-txt{ overflow:hidden; text-overflow:ellipsis; }
+  @media (max-width:760px){
+    .dbar-in{ padding:0 16px; gap:7px; font-size:10px; letter-spacing:.04em; }
+    .dbar-txt .d-long{ display:none; }
+  }
+
+  /* the tab bar parks below the draft bar, not under it */
+  .tabbar{ top:var(--dbar-h); }
+
+  /* every table says so for itself */
+  .tcap{
+    font-family:var(--mono); font-size:10px; font-weight:500;
+    letter-spacing:.12em; text-transform:uppercase;
+    color:var(--accent); margin:22px 0 0;
+  }
+  .tcap .t{
+    border:1px solid var(--accent); border-radius:3px;
+    padding:1px 5px; margin-right:7px;
+  }
+  .tcap + .tbl{ margin-top:7px; }
+</style>
+</head>
+<body>
+<div class="dbar" role="note" aria-label="Draft notice">
+  <div class="dbar-in">
+    <span class="dbar-tag">Draft</span>
+    <span class="dbar-txt"><span class="d-long">Figures, names and dates are still being checked. </span>Last checked 31 Oct 2026</span>
+  </div>
+</div>
+<div class="wrap">
+
+  <header class="masthead">
+    <div class="kicker">
+      <span class="dot"></span>
+      <a href="../">Bristol, In Progress</a>
+      <span>&middot;</span>
+      <span>Capital projects</span>
+      <span>&middot;</span>
+      <span class="draftflag">Draft</span>
+    </div>
+
+    <h1>Preparing <em>Holley&nbsp;Hall</em> and <em>Lawrence Memorial Library</em> for Bristol&rsquo;s next chapter</h1>
+
+    <p class="standfirst">
+      In 2026 Bristol renovated Holley Hall and the Lawrence Memorial Library at the same time,
+      with the same architect, the same builder and grant money that has to be spent by the end of
+      the year. Holley Hall is essentially finished. At the library, testing turned up a chemical
+      cleanup that was not in the plan. This page tells the story of both.
+    </p>
+
+    <div class="notice">
+      <span class="flag">Draft</span>
+      <p>
+        This page is a draft. Figures, names, dates and photos are still being checked and may
+        change before it is final. Last checked 31 October 2026.
+      </p>
+    </div>
+  </header>
+
+  <nav class="tabbar" aria-label="Sections">
+    <div class="tablist" role="tablist">
+      <button role="tab" id="t-overview" aria-controls="p-overview" aria-selected="true" tabindex="0" data-tab="overview">Overview</button>
+      <button role="tab" id="t-holley" aria-controls="p-holley" aria-selected="false" tabindex="-1" data-tab="holley">Holley Hall</button>
+      <button role="tab" id="t-library" aria-controls="p-library" aria-selected="false" tabindex="-1" data-tab="library">Library</button>
+      <button role="tab" id="t-money" aria-controls="p-money" aria-selected="false" tabindex="-1" data-tab="money">Money</button>
+      <button role="tab" id="t-people" aria-controls="p-people" aria-selected="false" tabindex="-1" data-tab="people">People</button>
+      <button role="tab" id="t-timeline" aria-controls="p-timeline" aria-selected="false" tabindex="-1" data-tab="timeline">Timeline</button>
+    </div>
+  </nav>
+
+  <section class="panel" id="p-overview" role="tabpanel" aria-labelledby="t-overview" tabindex="0">
+  <div class="hero">
+    <figure>
+      <button data-ph="hh-1945" aria-label="Enlarge: the finished meeting hall in Holley Hall"><img src="img/hh-1945-hero.jpg" alt="The finished meeting hall in Holley Hall, looking across the wood floor toward the balcony and its arched stained glass window"></button>
+      <figcaption><span class="who hh">Holley Hall</span> The finished meeting hall, October 2, 2026</figcaption>
+    </figure>
+    <figure>
+      <button data-ph="lml-1770" aria-label="Enlarge: the front of the Lawrence Memorial Library"><img src="img/lml-1770-hero.jpg" alt="The front of the Lawrence Memorial Library from the walk, with the rebuilt steps and the contractor's sign on the lawn"></button>
+      <figcaption><span class="who lml">Library</span> The front of the library from the walk, September 23</figcaption>
+    </figure>
+  </div>
+
+  <section class="stats" id="stats"></section>
+
+  <h2 class="sec">The two projects at a glance <span>As of <span class="asof"></span></span></h2>
+  <div class="tcap"><span class="t">Draft</span> still being checked</div>
+  <div class="tbl">
+    <table>
+      <thead><tr><th></th><th><span class="who hh">Holley Hall</span></th><th><span class="who lml">Lawrence Memorial Library</span></th></tr></thead>
+      <tbody>
+        <tr><td>The building</td><td>Brick town hall completed in 1884 to a design by C.W. Damon, about 7,800 square feet. Town offices and community space, with a meeting hall and stage upstairs. Listed on the National Register of Historic Places.</td><td>Wood-frame classical revival library at 40 North Street, built around 1911. Lower level rebuilt for children in 1995 to 1997.</td></tr>
+        <tr><td>Goal</td><td>Make the leaky, uninsulated upper floor comfortable and cheaper to heat and cool.</td><td>Update the building for modern use, including internet access for work, education and health monitoring: better air, heat, insulation, a quiet room and repairs.</td></tr>
+        <tr><td>Paid by</td><td>State Municipal Energy Resilience Program grant. <span class="fig" data-v="hhGrant"></span>, no local match.</td><td>Federal Capital Projects Fund grant through the Vermont Department of Libraries. <span class="fig" data-v="lmlGrant"></span> as awarded in 2024, raised to <span class="fig" data-v="lmlAlloc"></span> in 2026. No local match.</td></tr>
+        <tr><td>The surprise</td><td>No hidden conditions on record. The contractor's price came in above the grant.</td><td>PCBs in the first-floor carpet glue had soaked into the wood below. The floor in the main rooms came out down to the joists.</td></tr>
+        <tr><td>Where it stands</td><td>Construction essentially complete. Passed the fire marshal's inspection September 9, with one condition. Staff moved back in September 23.</td><td>New subfloor down and propane hooked up September 28. Finish flooring going in as of October 26. The library's goal is to reopen the first week of December.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2 class="sec">Still open <span>As of <span class="asof"></span></span></h2>
+  <div class="status">
+    <div>
+      <h4><span class="who hh">Holley Hall</span></h4>
+      <ul>
+        <li>Final air-leakage test report, August 11</li>
+        <li>Inspection passed September 9, with a conditional certificate of occupancy</li>
+        <li>Recreation Department back in its office September 17</li>
+        <li>Main move back, September 23</li>
+        <li class="o">Guardrail at the balcony window, a condition of the certificate</li>
+        <li class="o">Hall ceiling finish, a lower-cost replacement for the dropped acoustic ceiling, not yet priced</li>
+        <li class="o">Utility incentives, not yet paid</li>
+      </ul>
+    </div>
+    <div>
+      <h4><span class="who lml">Library</span></h4>
+      <ul>
+        <li>Pop-up branch at 74 Munsill Avenue open since June 20</li>
+        <li>PCB removal finished, including three joist sections</li>
+        <li>Front steps, porch and center handrail rebuilt, attic insulated, heat pump units installed</li>
+        <li>Propane hookup, September 28</li>
+        <li>Final PCB report, October 26: the cleanup met the standard</li>
+        <li>Final air-leakage test, October 29: about 37.5% less leakage, passing Efficiency Vermont's target</li>
+        <li class="o">Cleanup completion notice to the EPA, with the final PCB report</li>
+        <li class="o">Finish flooring, going in as of October 26</li>
+        <li class="o">Final cost and the amended grant agreement</li>
+        <li class="o">Last day at the pop-up, October 27</li>
+        <li class="o">Reopening at 40 North Street, with a goal of the first week of December</li>
+      </ul>
+    </div>
+  </div>
+  <div class="legend" style="font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-top:14px">Filled dot: done &middot; Open dot: still to come</div>
+
+    <div class="pnext"><button type="button" data-goto="holley">Next: Holley Hall <span aria-hidden="true">&rarr;</span></button></div>
+  </section>
+
+  <section class="panel" id="p-holley" role="tabpanel" aria-labelledby="t-holley" tabindex="0" hidden>
+  <!-- ================= HOLLEY HALL ================= -->
+  <div class="chapter">
+    <span class="num">1</span>
+    <h2>Inside the <em>Holley Hall</em> retrofit</h2>
+    <span class="who hh">March to September 2026</span>
+  </div>
+
+  <div class="prose">
+    <p>
+      A 2010 renovation insulated Holley Hall's lower level and attic but left the upstairs walls
+      alone: a single layer of brick over wood framing with little or no insulation, single-pane
+      windows and uninsulated doors. One oil boiler heats the whole building, and it still does. The
+      lower level also has heat pumps in each office area and the conference room, with heat recovery
+      ventilation. The upper floor had no mechanical ventilation beyond bathroom fans and no cooling. A screening for PCBs in November 2025 listed four materials that could contain them; all were in very good condition and were not sampled. The 2024 energy assessment
+      summary noted that the hall "becomes very uncomfortable in hot weather."
+    </p>
+    <p>
+      In March crews stripped the hall walls to the framing. They sheathed and taped them for air
+      sealing, blew in cellulose, added a layer of wood-fiber insulation board and refinished the
+      walls. Two ducted heat pumps now serve the hall, with a third in the tower office, and two
+      ventilators under the stage bring in fresh air while keeping most of the heat. Fifteen windows
+      were repaired and fitted with interior storm windows, exterior doors were weatherstripped,
+      programmable thermostats went in, and LED lights went in under the balcony.
+    </p>
+  </div>
+
+  <div class="cmp" id="cmpHH" style="--p:50%">
+    <img src="img/cmp-hh-after.jpg" alt="The meeting hall in September 2026, after the work">
+    <img class="bf" src="img/cmp-hh-before.jpg" alt="The meeting hall in February 2026, before the work">
+    <span class="line"></span><span class="knob" aria-hidden="true">&#8596;</span>
+    <span class="lab l">Before &middot; Feb 24</span><span class="lab r">After &middot; Sep 11</span>
+    <input type="range" min="0" max="100" value="50" aria-label="Drag to compare the hall before and after">
+  </div>
+  <div class="cmpcap"><span>Drag the handle to compare. The meeting hall, looking toward the stage.</span><span>Same view, lined up on the stage</span></div>
+
+  <h3 class="sub">How it came together</h3>
+  <div class="strip" id="stripHH"></div>
+  <div class="striphint">Scroll sideways for more. Tap a photo to enlarge it.</div>
+
+  <h3 class="sub">Is the building tighter?</h3>
+  <div class="bars" id="leak"></div>
+  <p class="note">
+    <b>How to read this.</b> A blower door test uses a fan to pull air out of the building and
+    measures how much leaks back in. Lower is better. The mid-project test came before every air
+    barrier was finished. <b>The final test on August 10, after the work was complete, measured
+    58% less leakage than before the project.</b> Per square foot of building shell, the hall went
+    from 1.00 cfm, which the 2024 assessment rated "extremely leaky," to 0.42 cfm.
+  </p>
+
+  <h3 class="sub">What it cost</h3>
+  <div class="prose">
+    <p>
+      Through the November 23, 2026 check warrant, the Town has paid $523,310 for the
+      project, including design. The state grant, paid in full, covers $325,854 of that, about 62%.
+      Green Mountain Power and Efficiency Vermont incentives could return up to
+      <span data-v="hhInc"></span> once inspections and paperwork are done. The final cost will not be
+      known until change orders are settled at closeout.
+    </p>
+  </div>
+
+    <div class="pnext"><button type="button" data-goto="library">Next: Library <span aria-hidden="true">&rarr;</span></button></div>
+  </section>
+
+  <section class="panel" id="p-library" role="tabpanel" aria-labelledby="t-library" tabindex="0" hidden>
+  <!-- ================= LIBRARY ================= -->
+  <div class="chapter">
+    <span class="num">2</span>
+    <h2>Inside the <em>Lawrence Memorial Library</em> renovation</h2>
+    <span class="who lml">Spring to December 2026</span>
+  </div>
+
+  <div class="prose">
+    <p>
+      The library project was always the bigger one. The plan swaps the oil boiler for propane, adds
+      heat pumps and fresh-air ventilation with better filters, insulates the upper walls and brings
+      the attic to R-60. It turns a storage room into a soundproofed quiet room, updates the
+      electrical, deals with lead paint, repairs rotted trim and siding and rebuilds the front porch
+      and steps.
+    </p>
+    <p>
+      Most of that went the way renovations go. The attic was insulated in April, the outdoor heat
+      pump units went on their stands the same month, and the worn front steps were rebuilt by late
+      July.
+    </p>
+  </div>
+
+  <h3 class="sub">What the building needed</h3>
+  <div class="strip" id="stripPRE"></div>
+  <div class="striphint">Photos from the Town's files, 2021 to 2024, of conditions in the project's scope. Scroll sideways for more.</div>
+
+  <div class="cmp" id="cmpLML" style="--p:50%">
+    <img src="img/cmp-lml-after.jpg" alt="The rebuilt front steps, railings and center handrail in September 2026">
+    <img class="bf" src="img/cmp-lml-before.jpg" alt="The front steps in April 2025 with peeling paint and rust">
+    <span class="line"></span><span class="knob" aria-hidden="true">&#8596;</span>
+    <span class="lab l">Before &middot; Apr 21, 2025</span><span class="lab r">After &middot; Sep 23, 2026</span>
+    <input type="range" min="0" max="100" value="50" aria-label="Drag to compare the front steps before and after">
+  </div>
+  <div class="cmpcap"><span>Drag the handle to compare. The front steps on North Street.</span><span>Same view, lined up on the front door</span></div>
+
+  <h3 class="sub">How it came together</h3>
+  <div class="strip" id="stripLML"></div>
+  <div class="striphint">Scroll sideways for more. Tap a photo to enlarge it.</div>
+
+  <h3 class="sub">Then came the PCBs</h3>
+  <div class="prose">
+    <p>
+      Before the inside work went further, the building was tested in April for asbestos, lead and
+      PCBs, industrial chemicals banned in 1979 that still turn up in older materials. Asbestos
+      was found only in the first-floor plaster, and the work there was cleaning up dust and debris,
+      finished by mid-July. The brown glue under the first-floor carpet held PCBs at 140 mg/kg.
+      Federal rules require anything over 50 to be removed as PCB waste, so the carpet, the glue and
+      the wood floor under it came out of the main first-floor rooms.
+    </p>
+    <p>
+      After removal, a second firm takes samples to confirm the building is clean. The standard is
+      1 mg/kg. It took three rounds to get there.
+    </p>
+    <p>
+      The first round showed the PCBs had soaked into the wood subfloor itself, so that came out
+      too. By August 21 those rooms were down to their joists, with the radiant heating tubes still
+      in place and the space sealed in plastic sheeting. In places you could see straight through to
+      the ceiling of the rooms below.
+    </p>
+  </div>
+
+  <div class="strip" id="stripPCB"></div>
+  <div class="striphint">Photos taken right after the subfloor came out, before the joist sections were cut. Tap a photo to enlarge it.</div>
+
+  <div class="pcbwrap">
+    <ol class="rounds" id="rounds"></ol>
+    <figure class="pcbfig">
+      <button data-ph="lml-1749" aria-label="Enlarge: new subfloor between the stacks"><img src="img/lml-1749.jpg" alt="New subfloor partly laid between the library stacks, with floor framing showing"></button>
+      <figcaption>September 21: new subfloor going down between the stacks, a month after the photos above.</figcaption>
+    </figure>
+  </div>
+  <p class="scalekey">Bars use a log scale so small and large readings both show. The black tick marks the 1 mg/kg standard.</p>
+
+  <p class="note">
+    <b>What it changed.</b> A new first floor was added to the job and the finish floor is still
+    being chosen. In August a backup generator and exterior painting were taken out of scope; the
+    generator was dropped because of the cleanup's cost overruns. The August 10 Selectboard minutes
+    record that the State had added <span data-v="lmlAdd"></span> to
+    the grant to cover the mitigation work and "a little bit more." The State's own grant ledger,
+    updated September 9, shows the base award raised to <span data-v="lmlNewBase"></span>, an
+    increase of <span data-v="lmlLedgerAdd"></span>. Stone Environmental's final report, dated October 26, found that the cleanup met the 1 mg/kg standard: every material left in the cleaned area tested at or below it, and everything above it was removed. The Town must now send the report to the U.S. Environmental Protection Agency as its notice that the cleanup is complete.
+  </p>
+
+  <h3 class="sub">Keeping the library open</h3>
+  <div class="prose">
+    <p>
+      The library closed its North Street building to the public on March 10, 2026, expecting to
+      reopen at the beginning of May while exterior work continued. Then asbestos turned up in the
+      wall plaster and PCBs in the carpet adhesive. An eight-week closure is now heading toward nine
+      months. Library staff kept the library running the whole time, first by email and with
+      programs held off-site, then from a pop-up branch in the BristolWorks building, while also
+      packing up the first floor so the cleanup could go ahead.
+    </p>
+  </div>
+  <ul class="svc">
+    <li><span class="dd">Mar 10, 2026</span><span>Last day of in-person service at 40 North Street. Returns go through the back-entrance book drop, and staff answer questions by email.</span></li>
+    <li><span class="dd">Early May</span><span>The library announces the project has run into delays. Loans are renewed automatically, and the monthly book club and weekly storytime move to off-site locations.</span></li>
+    <li><span class="dd">Late May</span><span>Asbestos in the wall plaster and PCBs in the carpet adhesive are confirmed on the first floor. The library announces a pop-up location at BristolWorks.</span></li>
+    <li><span class="dd">Jun 8</span><span>A book drop opens at 74 Munsill Avenue, Suite 100.</span></li>
+    <li><span class="dd">Jun 20</span><span>The pop-up has its soft opening, together with the summer reading kickoff.</span></li>
+    <li><span class="dd">Jun 22</span><span>Regular pop-up hours begin, six days a week: 10 to 5 on Monday, Wednesday and Friday, 10 to 6 on Tuesday and Thursday, and 10 to 2 on Saturday. Patrons can borrow from a curated collection, read, play and attend programs, including storytime.</span></li>
+    <li><span class="dd">Jun 29</span><span>Asbestos cleanup begins on the first floor at North Street.</span></li>
+    <li><span class="dd">Jul</span><span>The library announces staff will pack up the first floor and store its contents in Howden Hall, so the PCB removal can begin.</span></li>
+    <li><span class="dd">Oct 7</span><span>Interlibrary loan requests are paused ahead of the move back.</span></li>
+    <li><span class="dd">Oct 27</span><span>Last day of service at the pop-up.<span class="st">Scheduled</span></span></li>
+    <li><span class="dd">Early Dec</span><span>The library's goal is to reopen at 40 North Street the first week of December.<span class="st">Goal</span></span></li>
+  </ul>
+
+    <div class="pnext"><button type="button" data-goto="money">Next: Money <span aria-hidden="true">&rarr;</span></button></div>
+  </section>
+
+  <section class="panel" id="p-money" role="tabpanel" aria-labelledby="t-money" tabindex="0" hidden>
+  <!-- ================= COSTS ================= -->
+  <h2 class="sec">Where the money comes from <span>as of <span class="asof"></span></span></h2>
+  <div class="srcbar" id="srcbar"></div>
+  <div class="srclab" id="srclab"></div>
+  <div class="tcap"><span class="t">Draft</span> still being checked</div>
+  <div class="tbl">
+    <table id="msrc">
+      <thead><tr><th>Source</th><th class="num">Amount</th><th>What the record says</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+  <p class="note">
+    <b>Two different kinds of grant.</b> Holley Hall's state grant was a fixed amount, now paid in full,
+    so everything past it falls to the Town. The library's federal grant was raised in 2026 after the
+    PCB cleanup and covers nearly all of that project. Both pay by reimbursement: the Town pays the
+    bills first and is paid back.
+  </p>
+
+  <h2 class="sec">Contracts on record <span>approved or signed</span></h2>
+  <div class="tcap"><span class="t">Draft</span> still being checked</div>
+  <div class="tbl">
+    <table id="mwho">
+      <thead><tr><th>Firm</th><th>Role</th><th class="num">Amount</th><th>Approved or signed</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+  <p class="note">
+    <b>These are contract figures, not a project total.</b> The design contract covers both buildings.
+    What has actually been paid and signed is below.
+  </p>
+
+  <h2 class="sec">What it has cost so far <span>through the November 23 warrant</span></h2>
+  <p class="lede">
+    The Town's check warrants record every payment the Selectboard approves. Here is where the two
+    projects stand through the November 23 warrant: the totals first, then how they work out to the Town's share.
+  </p>
+  <div class="cost4" id="cost4"></div>
+  <div class="spbar" id="spbar"></div>
+  <div class="srclab" id="splab"></div>
+
+  <h2 class="sec">How the Town's share works out</h2>
+  <ol class="ladder" id="ladder"></ol>
+  <p class="note" id="netnote"></p>
+
+  <details class="vmore">
+    <summary>Every vendor line <span id="sp-count"></span></summary>
+    <div class="tcap"><span class="t">Draft</span> still being checked</div>
+    <div class="tbl">
+      <table id="mspend">
+        <thead><tr><th>Vendor</th><th class="num">Paid</th><th class="num">Signed, not paid</th><th class="num">Total</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </details>
+
+  <h2 class="sec">Not yet priced <span>each adds to the cost above</span></h2>
+  <ul class="unpriced" id="unpriced"></ul>
+
+    <div class="pnext"><button type="button" data-goto="people">Next: People <span aria-hidden="true">&rarr;</span></button></div>
+  </section>
+
+  <section class="panel" id="p-people" role="tabpanel" aria-labelledby="t-people" tabindex="0" hidden>
+  <!-- ================= SHARED ================= -->
+  <h2 class="sec">One team, two buildings <span>Project partners</span></h2>
+  <div class="prose">
+    <p>
+      Vermont Integrated Architecture designed both projects under one contract approved in June
+      2025 and oversees construction. Silver Maple Construction built both, and a weekly owner,
+      architect and contractor meeting covers both jobs.
+    </p>
+  </div>
+  <ul class="credits">
+    <li><div class="role">General contractor and mechanical</div><div class="slot"><span class="lgo" style="height:51px;width:85px"><img class="c" src="img/partners/silver-maple.png" alt="Silver Maple Construction logo" loading="lazy"><img class="w" src="img/partners/silver-maple-w.png" alt="" aria-hidden="true" loading="lazy"></span></div><div class="nm">Silver Maple Construction</div></li>
+    <li><div class="role">Architect</div><div class="slot"><span class="lgo" style="height:52px;width:83px"><img class="c" src="img/partners/via.png" alt="Vermont Integrated Architecture logo" loading="lazy"><img class="w" src="img/partners/via-w.png" alt="" aria-hidden="true" loading="lazy"></span></div><div class="nm">Vermont Integrated Architecture</div></li>
+    <li><div class="role">MEP engineering</div><div class="slot"><span class="lgo" style="height:50px;width:87px"><img class="c" src="img/partners/dubois-king.png" alt="DuBois &amp; King logo" loading="lazy"><img class="w" src="img/partners/dubois-king-w.png" alt="" aria-hidden="true" loading="lazy"></span></div><div class="nm">DuBois &amp; King</div></li>
+    <li><div class="role">Structural engineering</div><div class="slot"><span class="lgo" style="height:33px;width:131px"><img class="c" src="img/partners/engineering-ventures.png" alt="Engineering Ventures logo" loading="lazy"><img class="w" src="img/partners/engineering-ventures-w.png" alt="" aria-hidden="true" loading="lazy"></span></div><div class="nm">Engineering Ventures</div></li>
+    <li><div class="role">Electrical</div><div class="slot"><span class="lgo" style="height:66px;width:66px"><img class="c" src="img/partners/smith-mcclain.png" alt="Smith &amp; McClain logo" loading="lazy"><img class="w" src="img/partners/smith-mcclain-w.png" alt="" aria-hidden="true" loading="lazy"></span></div><div class="nm">Smith &amp; McClain</div></li>
+    <li><div class="role">Envelope commissioning</div><div class="slot"><span class="lgo" style="height:43px;width:102px"><img class="c" src="img/partners/gmec.png" alt="Green Mountain Enclosure Consulting logo" loading="lazy"><img class="w" src="img/partners/gmec-w.png" alt="" aria-hidden="true" loading="lazy"></span></div><div class="nm">Green Mountain Enclosure Consulting</div></li>
+    <li><div class="role">Roofing and slate at Holley Hall, chimney work at the library</div><div class="slot"><span class="lgo" style="height:32px;width:135px"><img class="c" src="img/partners/g-helms.png" alt="G. Helms Construction logo" loading="lazy"><img class="w" src="img/partners/g-helms-w.png" alt="" aria-hidden="true" loading="lazy"></span></div><div class="nm">G. Helms Construction</div></li>
+  </ul>
+
+  <h2 class="sec">Also on the project</h2>
+  <ul class="firms">
+    <li><span class="who hh">Holley Hall</span>Middlebury VT Insulators<span>Dense-pack cellulose insulation</span></li>
+    <li><span class="who" style="color:var(--muted)">Both</span>Acme Glass<span>Storm windows</span></li>
+    <li><span class="who hh">Holley Hall</span>Magic Brush<span>Painting</span></li>
+    <li><span class="who lml">Library</span>Painting with Purpose<span>Painting, as a Silver Maple subcontractor</span></li>
+    <li><span class="who hh">Holley Hall</span>The Royal Group<span>Alarm work during construction</span></li>
+    <li><span class="who lml">Library</span>Clay Point Associates<span>Asbestos, lead and PCB testing, bid documents and abatement oversight</span></li>
+    <li><span class="who lml">Library</span>Stone Environmental<span>PCB confirmation sampling and closure report</span></li>
+    <li><span class="who lml">Library</span>Alloy<span>PCB abatement and asbestos cleanup</span></li>
+  </ul>
+
+  <h2 class="sec">Thank you <span>Draft list<span class="draftflag">Under review</span></span></h2>
+  <p class="note" style="margin-top:18px"><b>Projects like these take a lot of people.</b> Thank you to everyone who planned, built, tested, funded, inspected and put up with the work.</p>
+  <div class="thanks">
+    <div class="grp2"><h3>Town staff</h3><ul><li>Greg Faust, <span>Town Administrator</span></li><li>Freeda Powers, <span>Grant Administrator</span></li><li>Sharon Lucia, <span>Town Clerk and Treasurer</span></li><li>Kris Perlee, <span>Assistant Clerk and Treasurer</span></li><li>AZ Larsen, <span>Planning and Zoning Administrator</span></li></ul></div>
+    <div class="grp2"><h3>Selectboard</h3><ul><li>Ian Albinson</li><li>Joel Bouvier</li><li>Peeker Heffernan</li><li>Michelle Perlee</li><li>Jessica Teets</li></ul></div>
+    <div class="grp2"><h3>Bristol Energy Committee</h3><ul><li>David Flaschenriem</li><li>Allison Pouliot</li><li>Ben Skolozdra</li></ul></div>
+    <div class="grp2"><h3>Recreation Department <span class="who hh">Holley Hall</span></h3><ul><li>Meridith McFarland, <span>Recreation Director</span></li><li>Aidan Lenihan, <span>Parks Manager</span></li></ul></div>
+    <div class="grp2"><h3>Library staff <span class="who lml">Library</span></h3><ul><li>Katie Male-Riordan, <span>Library Director</span></li><li>Jen Lazar</li><li>Rebekah Cameron</li><li>Jill Quackenbush</li><li>Gail Creeksong</li><li>Jane Ploughman</li><li>Lily Weaver</li><li>Marita Schine</li></ul></div>
+    <div class="grp2"><h3>Library Board of Trustees <span class="who lml">Library</span></h3><ul><li>Vicki Coyle</li><li>Sophie Pickens</li><li>Peter Hewitt</li><li>Kenneth Johnson</li><li>Elizabeth Guilbeault</li><li>Darren Klinefelter</li><li>Scott Kluever</li></ul></div>
+    <div class="grp2"><h3>State of Vermont</h3><ul><li>Marty Gillies, <span>Buildings and General Services</span></li><li>Brian Sewell, <span>Buildings and General Services</span></li><li>Greg Socinski, <span>Division for Historic Preservation</span></li><li>Joshua Maxham, <span>Assistant State Fire Marshal</span></li><li>Catherine Delneo, <span>State Librarian</span></li><li>Tom McMurdo, <span>Assistant State Librarian</span></li><li>Jessica Leal, <span>Department of Libraries</span></li><li>Abe Koffman, <span>Department of Libraries</span></li></ul></div>
+    <div class="grp2"><h3>Efficiency programs</h3><ul><li>Emily Eckert, <span>Efficiency Vermont</span></li><li>Matt Sharpe, <span>Efficiency Vermont</span></li><li>Eli Pereira, <span>Green Mountain Power</span></li></ul></div>
+    <div class="grp2"><h3>Regional planning <span class="who hh">Holley Hall</span></h3><ul><li>Jolyon Larson, <span>Addison County Regional Planning Commission</span></li></ul></div>
+    <div class="grp2"><h3>Flooring and grounds <span class="who lml">Library</span></h3><ul><li>David Babcock, <span>Babcock's Vermont Carpet Gallery</span></li><li>Dawn Crane, <span>Rice Lumber</span></li><li>Ed Burke, <span>Rocky Dale Gardens</span></li></ul></div>
+    <div class="grp2 vol"><h3>Community volunteers <span class="who lml">Library</span></h3><ul><li>Adam Aguirre</li><li>Ian Albinson</li><li>Betsy Almeter</li><li>Bob Almeter</li><li>Linda Brown</li><li>Brad Cameron</li><li>Paula Chadwick</li><li>Scott Chadwick</li><li>Linus Chadwick</li><li>Simon Chadwick</li><li>Fran Cook</li><li>Deborah Cossaart</li><li>Xusana Davis</li><li>Ron Dendas</li><li>Sandy Desorda</li><li>Caroline Dunham</li><li>Katherine Fanelli</li><li>Ruth Farmer</li><li>Abigail Frizzel</li><li>Susan Folino</li><li>Dave Giese</li><li>Jenny Griffith</li><li>Brighton Guilbeault</li><li>Nancy Hansech</li><li>Patty Heather-Lea</li><li>Lily Hinrichsen</li><li>Patti Hunt</li><li>Lexie Kensington</li><li>Christina Koliander</li><li>Jo Lafontaine</li><li>Molly Laurent</li><li>Pam Laurent</li><li>Tom LeClair</li><li>Beth Morrisey</li><li>Allison Pouliot</li><li>Todd Quackenbush</li><li>Benjamin Riordan</li><li>Eleanor Riordan</li><li>Russ Rueger</li><li>Glenn Schaef</li><li>Pat Sharpe</li><li>Inga Twyman</li><li>Anne Wallace</li><li>Patti Welch</li><li>Nancy Wilson</li></ul></div>
+  </div>
+
+    <div class="pnext"><button type="button" data-goto="timeline">Next: Timeline <span aria-hidden="true">&rarr;</span></button></div>
+  </section>
+
+  <section class="panel" id="p-timeline" role="tabpanel" aria-labelledby="t-timeline" tabindex="0" hidden>
+  <h2 class="sec">Timeline <span id="tlcount"></span></h2>
+  <div class="tlkey"><span class="who hh">Holley Hall</span><span class="who lml">Library</span><span class="who" style="color:var(--muted)">Both</span></div>
+  <ul class="tl" id="tl"></ul>
+
+  </section>
+
+  <h2 class="sec">The full detail <span>Companion pages</span></h2>
+  <div class="more">
+    <a href="../holley-hall/"><span class="who hh">Holley Hall</span><h4>Inside the <em>Holley Hall</em> retrofit &rarr;</h4><p>Scope item by item, the contract by trade, incentives and all 40 project photos.</p></a>
+    <a href="../library/"><span class="who lml">Library</span><h4>Inside the <em>Lawrence Memorial Library</em> renovation &rarr;</h4><p>Where the money comes from, every contract on record, the PCB results and the full photo set.</p></a>
+  </div>
+
+  <div id="lb" role="dialog" aria-modal="true" aria-label="Photo viewer">
+    <button class="x" aria-label="Close">&times;</button>
+    <button class="pv" aria-label="Previous photo">&#8249;</button>
+    <button class="nx" aria-label="Next photo">&#8250;</button>
+    <img alt="">
+    <div class="cap"></div>
+  </div>
+
+  <footer>
+    <p>
+      <b>Sources.</b> Costs: the Town Administrator's "Library and Holley Hall: Spend Against Funding" summary of September 30, 2026 and its workbook, which tally the Town's check warrants through September 28, 2026, plus the project payments on the October 12, November 9 and November 23, 2026 warrants (the October 26 warrant has none; Clay Point's November 23 payment covers its work through September 15, and Silver Maple's corrected pay application 8 for the library, $44,798.93, is on the November 23 warrant but held until the architect signs off, so it is not yet counted as paid); the Vermont Department of Libraries grant ledger updated September 9, 2026; and the FY2027 budget presentation at the February 2, 2026 Town Meeting information session. Library Board funds: the September 30 summary and the Library Board's June 2, 2026 approval of the porch money. Holley Hall: Clay Point Associates' PCB screening letter (project 16372, December 11, 2025); building history from the Town's 2024 State Historic Preservation grant application and the Division for Historic Preservation's 2010 review; MERP implementation grant agreement #01155-A172-5443; Level II
+      Energy Assessment (June 18, 2024); project scope of work (December 2024); blower door results
+      from the 2024 baseline test and Green Mountain Enclosure Consulting's progress report (June 1,
+      2026); the project estimate the Town reported to Efficiency Vermont (May 6, 2026); Green
+      Mountain Power's letter of support (corrected July 15, 2026) and Efficiency Vermont's
+      weatherization offer (July 22, 2026). Library: Vermont Department of Libraries grant agreement
+      01130-2024-CPF-003; Clay Point Associates project 16505 reports and bid documents; Stone Environmental's PCB Abatement Completion Report (October 26, 2026); Stone
+      Environmental confirmation results of August 10, August 31 and September 9, 2026; Selectboard
+      minutes of June 9, 2025 and June 22 through August 10, 2026 (approved) and September 14, 2026
+      (draft); building history from the 2022 Historic Assessment and the Northern Architects drawing
+      set; temporary service dates from the library's construction updates on its website and the Addison Independent (July 2, 2026). Both: weekly owner, architect and contractor meeting notes and project correspondence
+      through September 2026. Project partner roles and logos come from Vermont Integrated Architecture's Project Partners sheet (draft, October 20, 2026). Heating oil: the Holley Hall figure is Green Mountain Power's estimate in its letter of support; the library figure is its 2022 oil use from the 2024 energy assessment. Library air-leakage figures come from Green Mountain Enclosure Consulting's progress test report (test September 25, report September 30, 2026), its final test report (test and report October 29, 2026) and the MERP Level II Energy Assessment (June 18, 2024). Holley Hall's final air-leakage figures come from Green Mountain Enclosure Consulting's final airtightness test report (August 11, 2026). Photos come from the Town's project photo folders;  Dates are read from
+      each photo's camera data, except the four joist photos, which had none and are dated by the day
+      they were emailed, and the 2021 to 2024 library condition photos, which are dated from their
+      file names in the Town's building records. The before-and-after pairs were lined up by scaling, shifting and slightly
+      straightening the later photo to match the earlier one; nothing in either picture was added or
+      removed. The photos were resized for the web with all location and camera
+      data removed.
+    </p>
+    <p>
+      <b>How the numbers were checked.</b> Combined grant, the grant's share of the Holley Hall
+      estimate, the incentive total, the leakage reduction and the days to the deadline are all
+      computed on this page from the figures in its data block, not typed into the text. The library
+      grant is checked as base plus contingency against the agreement's not-to-exceed amount, and the
+      timeline is checked for date order when the page loads. The cost tables are summed on the page;
+      the Holley Hall lines must match the Town's reported estimate and the library ledger's award plus
+      contingency must match its total allocation. The page shows a warning if any check
+      fails.
+    </p>
+    <p>
+      <b>Please note.</b> This is my own page, not an official Town of Bristol publication, and
+      nothing here speaks for the Selectboard or any other Town board. Every figure is taken from a
+      Town record named in the Sources above. Where the record does not yet say something, this page
+      says so rather than guessing. Contracts, invoices and grant records for the project are public
+      records held by the Town.
+    </p>
+    <p>
+      <b>Bristol, In Progress</b> is maintained by Ian Albinson, one of five members of
+      the Bristol Selectboard. It is a personal project. It is not an official publication of the
+      Town of Bristol, it is not reviewed or approved by the Selectboard, and it does not speak for
+      the Town.
+    </p>
+    <p class="meta" id="asof"></p>
+  </footer>
+</div>
+
+<script>
+var DATA={
+ asof:"2026-10-26",
+ deadline:"2026-12-31",
+ hh:{grant:325853.52, est:477279.55, incentives:[10652.05,10000], leak:[
+   {label:"Before work",sub:"December 2023 baseline",v:16155},
+   {label:"Mid-project",sub:"May 28, 2026",v:10800},
+   {label:"Final",sub:"August 10, 2026",v:6723}]},
+ lml:{base:483000.00, contingency:58246.15, nte:541246.15, stateAdd:310000, newBase:799000.00, alloc:857246.15, disbursed:467117.19, pending:60632.93, ledgerDate:"2026-09-09"},
+ hhCosts:[
+  {k:"Design and engineering",v:62497.55,st:"Estimate"},
+  {k:"Construction, Silver Maple base contract",v:399782,st:"Estimate, from the $399,781.65 contract"},
+  {k:"Other project costs",v:15000,st:"Estimate"}],
+ hhShort:11930.08,
+ lmlCosts:[
+  {k:"Silver Maple Construction, contract budget",v:534955.90,st:"Feb. 19, 2026. Includes a $25,200 contingency"},
+  {k:"Silver Maple change order 7, new first floor and radiant plating",v:76743.30,st:"Excludes the finish floor. Includes $30,696.84 of added radiant scope"},
+  {k:"Alloy, PCB removal base contract",v:69013.00,st:"Per the Town Administrator's Aug. 20 memo. Bid awarded June 22 at $57,013 before disposal costs"},
+  {k:"Alloy, change order 1, subfloor removal",v:59400.00,st:"Signed Aug. 11, 2026"},
+  {k:"Alloy, asbestos cleanup through Silver Maple",v:38613.00,st:"Bid amount, June 2026"},
+  {k:"Stone Environmental, PCB sampling",v:9591.23,st:"One invoice, Sept. 14 check warrant. Other invoices not on record"}],
+ lmlShort:16490.52,
+ vianote:"Vermont Integrated Architecture's $118,150 design contract covers both buildings.",
+ pcb:[
+  {r:"Round 1",d:"August 10",hi:42,res:"13 of 19 subfloor samples over the standard",next:"The PCBs had soaked into the wood subfloor. The whole first-floor subfloor came out, except under built-in cabinets and bookshelves, where the carpet never reached."},
+  {r:"Round 2",d:"August 31",hi:1.4,res:"12 of 13 floor joist samples under; one at 1.4 mg/kg",next:"The subfloor above it had read 28 mg/kg. That joist and its neighbors were sampled again, one piece of lumber at a time."},
+  {r:"Round 3",d:"September 9",hi:2.5,res:"3 of 14 joist sections over, at 1.3, 1.5 and 2.5 mg/kg; the rest under",next:"The three sections were removed whole, with the structural engineer on site September 10. Every section left in place had tested under 1 mg/kg."}
+ ],
+ photos:{
+  "hh-1945":{dt:"2026-10-02",c:"The finished meeting hall, looking toward the balcony and its arched stained glass window"},
+  "hh-1607":{dt:"2026-09-11",c:"The finished meeting hall, looking toward the balcony"},
+  "lml-1875":{dt:"2026-05-06",c:"The front of the library in May"},
+  "lml-1769":{dt:"2026-09-23",c:"The front of the library with the rebuilt steps and railings"},
+  "lml-1770":{dt:"2026-09-23",c:"The front of the library from the walk, with the contractor's sign on the lawn"},
+  "hh-2345":{dt:"2026-02-24",c:"The meeting hall before work began, looking toward the stage"},
+  "hh-1611":{dt:"2026-09-11",c:"The finished hall, looking toward the stage"},
+  "hh-1420":{dt:"2026-03-12",c:"Walls opened to the framing under the balcony"},
+  "hh-1662":{dt:"2026-04-18",c:"New plywood sheathing along the hall wall, around the stained glass"},
+  "hh-0277":{dt:"2026-06-09",c:"Wood-fiber insulation board going on over the taped sheathing"},
+  "hh-1960":{dt:"2026-05-22",c:"A ducted heat pump air handler going in above a side room"},
+  "hh-0527":{dt:"2026-07-11",c:"Fresh paint in the hall, looking toward the stage"},
+  "hh-1612":{dt:"2026-09-11",c:"New thermostats and heat pump controls"},
+  "hh-1617":{dt:"2026-09-11",c:"The Recreation office with new carpet and a wall-mounted heat pump"},
+  "lml-8660":{dt:"2025-04-21",c:"The front steps in April 2025, paint peeling and rust showing"},
+  "lml-1176":{dt:"2026-08-27",c:"The rebuilt front steps and railings"},
+  "lml-1651":{dt:"2026-04-18",c:"The attic after new insulation was blown in"},
+  "lml-1637":{dt:"2026-04-18",c:"Outdoor heat pump units on their stands"},
+  "lml-1653":{dt:"2026-04-18",c:"Ventilation equipment and ductwork on the lower level"},
+  "lml-0249":{dt:"2026-06-09",c:"The front porch taken apart for rebuilding"},
+  "lml-1742":{dt:"2026-09-21",c:"The new enclosure over the basement stairs"},
+  "lml-1173":{dt:"2026-08-27",c:"The side door canopy after repair"},
+  "lml-1749":{dt:"2026-09-21",c:"New subfloor partly down between the stacks, framing still showing"},
+  "pre-2870":{dt:"2024-03-07",c:"The basement oil tank room. The plan replaces the oil boiler with propane and removes the tank"},
+  "pre-2859":{dt:"2024-03-07",c:"A first-floor storage nook. The plan turns a storage area into a soundproofed quiet room"},
+  "pre-2855":{dt:"2024-03-07",c:"Inside the storage nook, packed floor to ceiling"},
+  "pre-2865":{dt:"2024-03-07",c:"A fire door propped open. The plan adds an automatic closer tied to the fire alarm on the Children's Room door"},
+  "pre-5847":{dt:"2021-09-10",c:"The side door and its canopy, which the plan repairs and gives new storm glazing"},
+  "pre-rot1":{dt:"2022-08-22",c:"Rotted wood at the base of a porch column"},
+  "pre-rot8":{dt:"2022-08-22",c:"Rotted trim below a first-floor window"},
+  "pre-rot12":{dt:"2022-08-22",c:"Rot at the corner of a porch roof"},
+  "pre-roof":{dt:"2021-12-02",c:"A failed section of crown molding at the front roof edge, fallen by the steps"},
+  "pre-steps":{dt:"2022-08-15",c:"The front steps in 2022, rotted at the edges"},
+  "lml-j1":{dt:"2026-08-21",by:1,c:"The first floor with its subfloor removed, inside plastic containment"},
+  "lml-j2":{dt:"2026-08-21",by:1,c:"Joists open to the ceiling of the room below"},
+  "lml-j3":{dt:"2026-08-21",by:1,c:"Old joists lapped over the center beam, heating tubes still in place"},
+  "lml-j4":{dt:"2026-08-21",by:1,c:"The open floor framing, looking across the room"},
+  "cmp-hh-before":{dt:"2026-02-24",c:"The meeting hall before work began, looking toward the stage"},
+  "cmp-hh-after":{dt:"2026-09-11",c:"The same view after the work"},
+  "cmp-lml-before":{dt:"2025-04-21",c:"The front steps in April 2025, paint peeling and rust showing"},
+  "cmp-lml-after":{dt:"2026-09-23",c:"The same view with the rebuilt steps, railings and center handrail"}
+ },
+ stripHH:["hh-1420","hh-1662","hh-1960","hh-0277","hh-0527","hh-1612","hh-1617"],
+ stripLML:["lml-1651","lml-1637","lml-1653","lml-0249","lml-1173","lml-1742","lml-1770"],
+ stripPCB:["lml-j1","lml-j2","lml-j3","lml-j4"],
+ stripPRE:["pre-2870","pre-2859","pre-2855","pre-2865","pre-5847","pre-rot1","pre-rot8","pre-rot12","pre-roof","pre-steps"],
+ tl:[
+  {d:"2024-06-18",b:"both",t:"<b>Energy assessments</b> for both buildings. Holley Hall's baseline test records 16,155 cfm of air leakage."},
+  {d:"2024-09-01",b:"lml",t:"<b>Library grant begins</b>: $541,246.15 from the Vermont Department of Libraries."},
+  {d:"2024-12-16",b:"hh",t:"<b>Holley Hall grant awarded</b>: $325,853.52 from the State's energy resilience program."},
+  {d:"2025-06-09",b:"both",t:"Selectboard hires Vermont Integrated Architecture to design both projects."},
+  {d:"2026-01-22",b:"hh",t:"Silver Maple Construction prices the Holley Hall work at $399,781.65."},
+  {d:"2026-02-19",b:"lml",t:"Silver Maple's library contract budget: $534,955.90."},
+  {d:"2026-03-09",b:"hh",t:"<b>Construction starts</b> at Holley Hall."},
+  {d:"2026-03-10",b:"lml",t:"The library closes its North Street building to the public."},
+  {d:"2026-04-09",b:"lml",t:"The library is tested for asbestos, lead and PCBs."},
+  {d:"2026-04-18",b:"lml",t:"Library attic insulated; outdoor heat pump units set."},
+  {d:"2026-05-28",b:"hh",t:"Mid-project test at Holley Hall: about a third less air leakage."},
+  {d:"2026-06-20",b:"lml",t:"The library's pop-up branch opens at BristolWorks, 74 Munsill Avenue."},
+  {d:"2026-06-22",b:"lml",t:"Selectboard awards the PCB removal to Alloy, $57,013."},
+  {d:"2026-07-20",b:"lml",t:"The library's rebuilt front steps are in place."},
+  {d:"2026-08-10",b:"both",t:"Final air-leakage test at Holley Hall. At the library, the first PCB round fails and the State's increase to the grant is reported."},
+  {d:"2026-08-11",b:"lml",t:"Change order signed to remove the contaminated first-floor subfloor. By August 21 the main rooms are down to their joists."},
+  {d:"2026-08-20",b:"lml",t:"Library generator and exterior painting taken out of scope."},
+  {d:"2026-08-31",b:"lml",t:"Second PCB round: one joist over the standard."},
+  {d:"2026-09-09",b:"both",t:"<b>Holley Hall passes the fire marshal's inspection.</b> At the library, the third PCB round finds three joist sections to remove."},
+  {d:"2026-09-17",b:"hh",t:"The Recreation Department moves back into Holley Hall."},
+  {d:"2026-09-21",b:"lml",t:"New subfloor going down at the library; State library officials visit."},
+  {d:"2026-09-23",b:"hh",t:"Main move back into Holley Hall."},
+  {d:"2026-09-23",b:"lml",t:"Photos show the library's finished front steps, with the center handrail back in place."},
+  {d:"2026-09-28",b:"lml",t:"Propane hookup at the library."},
+  {d:"2026-09-30",b:"hh",t:"Holley Hall grant: any unfinished work must be under contract.",f:1},
+    {d:"2026-10-26",b:"lml",t:"Final PCB report: the library cleanup met the 1 mg/kg standard."},
+  {d:"2026-10-26",b:"lml",t:"Finish flooring going in on the library's first floor."},
+  {d:"2026-10-27",b:"lml",t:"Last day of service at the library's pop-up.",f:1},
+  {d:"2026-10-29",b:"lml",t:"Final air-leakage test at the library: about 37.5% less leakage than before the project, passing Efficiency Vermont's rebate target."},
+  {d:"2026-12-31",b:"both",t:"<b>Both grants end.</b> Work must be finished and paid for.",f:1}
+ ]
+};
+
+(function(){
+  var $=function(id){return document.getElementById(id)};
+  var warn=function(msg){console.warn(msg);document.querySelector("footer").insertAdjacentHTML("afterbegin",'<p class="note"><b>Check failed:</b> '+msg+'</p>')};
+  var usd=function(v,c){return "$"+v.toLocaleString("en-US",{minimumFractionDigits:c?2:0,maximumFractionDigits:c?2:0})};
+  var MON=["January","February","March","April","May","June","July","August","September","October","November","December"];
+  var pd=function(s){var p=s.split("-");return new Date(+p[0],+p[1]-1,+p[2])};
+  var fmtL=function(s){var p=s.split("-");return MON[+p[1]-1]+" "+(+p[2])+", "+p[0]};
+  var fmtS=function(s){var p=s.split("-");return MON[+p[1]-1].slice(0,3)+" "+(+p[2])+", "+p[0]};
+  var r2=function(v){return Math.round(v*100)/100};
+
+  var L=DATA.lml, H=DATA.hh;
+  var lmlGrant=r2(L.base+L.contingency);
+  if(lmlGrant!==L.nte) warn("library grant base plus contingency does not equal the agreement total.");
+  var combined=r2(H.grant+lmlGrant);
+  var days=Math.round((pd(DATA.deadline)-pd(DATA.asof))/864e5);
+  var cut=Math.round((1-H.leak[2].v/H.leak[0].v)*100);
+  var inc=r2(H.incentives.reduce(function(a,b){return a+b},0));
+  var share=Math.round(H.grant/H.est*100);
+
+  document.querySelectorAll(".asof").forEach(function(e){e.textContent=fmtL(DATA.asof)});
+  var V={combinedR:usd(Math.round(combined/100)*100,0),days:String(days),hhCut:"about "+cut+" percent",hhGrantR:usd(Math.round(H.grant),0),lmlGrantR:usd(Math.round(lmlGrant),0),hhIncR:usd(Math.round(inc),0),hhGrant:usd(H.grant,1),lmlGrant:usd(lmlGrant,1),hhEst:usd(H.est,0),hhShare:"about "+share+" percent",hhInc:usd(inc,1),lmlAdd:usd(L.stateAdd,0),lmlNewBase:usd(L.newBase,0),lmlLedgerAdd:usd(r2(L.newBase-L.base),0),lmlAlloc:usd(L.alloc,1)};
+  document.querySelectorAll("[data-v]").forEach(function(e){e.textContent=V[e.getAttribute("data-v")]});
+
+  // Known cost and who pays, paid plus signed through the November 23, 2026 warrant (Sept. 30 summary plus the Oct. 12, Nov. 9 and Nov. 23 project payments).
+  // Holley Hall: Town spend-against-funding tally. Library: Town Administrator's September 30 summary.
+  var KC={hhKnown:523309.64,hhGrant:325853.52,hhInc:20652.05,
+          lmlKnown:927475.30,lmlAward:857246.15,lmlBoard:54925.08,lmlTown:15304.07,lmlInc:14085.95};
+  var kTotal=r2(KC.hhKnown+KC.lmlKnown), kGrants=r2(KC.hhGrant+KC.lmlAward);
+  var kTown=r2((KC.hhKnown-KC.hhGrant)+KC.lmlTown), kInc=r2(KC.hhInc+KC.lmlInc);
+  if(Math.abs(r2(kGrants+kTown+KC.lmlBoard)-kTotal)>0.01) warn("grants, Town money and Library Board funds do not add up to the known cost.");
+  if(Math.abs(r2(KC.lmlKnown-KC.lmlAward-KC.lmlBoard)-KC.lmlTown)>0.01) warn("library Town share does not reconcile.");
+  var perDollar=kGrants/kTown;
+  $("stats").innerHTML=[
+    [usd(kTotal,0),"Combined cost so far","Both buildings, paid and signed through the November 23 warrant. Includes "+usd(KC.lmlBoard,0)+" from the Library Board."],
+    [usd(kGrants,0),"State and federal grants",Math.round(kGrants/kTotal*100)+"% of the cost so far"],
+    [usd(kTown,0),"Town's cost",Math.round(kTown/kTotal*100)+"% of the cost so far, before up to "+usd(kInc,0)+" in expected utility incentives"],
+    ["$"+perDollar.toFixed(2),"In grants per Town dollar","For every dollar of Town money, both buildings"],
+    [cut+"% less","Air leaking at Holley Hall","Final test, August 10, 2026"],
+    [Math.round((1-3233/5172)*100)+"% less","Air leaking at the library","Final test, October 29, 2026"],
+    [(1267+930).toLocaleString("en-US"),"Fewer gallons of heating oil a year","About 1,267 at Holley Hall, where heat pumps take over much of the heating and the oil boiler stays for the baseboards (Green Mountain Power's estimate), and 930 at the library, which is moving from oil to propane"],
+    ["11,300","Square feet of public building","Holley Hall (about 7,800) and the library (3,515), both renovated in 2026"]
+  ].map(function(s){return '<div class="stat"><div class="n">'+s[0]+'</div><div class="l">'+s[1]+'</div><div class="sub2">'+s[2]+'</div></div>'}).join("");
+
+  // costs, from the Town Administrator's spend-against-funding summary (Sept. 30, 2026)
+  var M={
+    hh:[["Silver Maple Construction","General contractor, including the balcony change order",451926.76],
+        ["Vermont Integrated Architecture","Design and site visits, Holley Hall share",49602.98],
+        ["G. Helms Construction","Dormer flashing and slate",13444.10],
+        ["The Royal Group","Alarm work",5059.80],
+        ["Green Mountain Enclosure Consulting","Airtightness testing",2550.00],
+        ["Dark Star Lighting","",520.00],
+        ["Paquette","Storage container during the work",206.00]],
+    hhPaid:523309.64, hhSigned:0, hhReserve:150000,
+    lmlGrantWork:[["Silver Maple Construction, contract, executed change orders and change order 7",609377.78,70392.82],
+        ["Alloy (Prism Response), PCB abatement and change order 1",128413.00,0],
+        ["Vermont Integrated Architecture, design and administration",52758.64,0],
+        ["Stone Environmental, PCB testing",15888.53,4711.47],
+        ["Clay Point Associates, abatement oversight",11057.43,0],
+        ["Claimed in a reimbursement request, not yet matched to a check",1262.98,0]],
+    lmlLocal:[["Moving costs and a Jackman's purchase paid back to the library, and a $196 payment",2793.90,0],
+        ["Carpet (Vermont Carpet Gallery)",1620.00,0],
+        ["2022 building assessment and bid notice",548.75,0],
+        ["One-day move to Howden Hall (Booska Movers)",0,1950.00],
+        ["Library network cabling",0,1100.00],
+        ["Finish flooring, material",0,25600.00]],
+    board:[["Front porch and steps","Approved by the Library Board June 2, 2026. Built by Silver Maple as an executed change order",30725.08],
+        ["New first floor","Toward the new finish floor after the PCB removal, per the Town Administrator's September 30 summary",24200.00]],
+    lmlInc:[["Green Mountain Power, Tier 3",4085.95],["Efficiency Vermont, insulation",10000]],
+    unpriced:[["Library","Subfloor rebuild over the replaced joists, on time and materials"],
+        ["Library","Removing the three joist sections"],
+        ["Library","Blower door and envelope testing, approved August 26"],
+        ["Library","Environmental oversight beyond what has been billed"],
+        ["Holley Hall","A replacement for the dropped acoustic ceiling finish"],
+        ["Holley Hall","Three heat pump wall controllers and exterior fascia painting"],
+        ["Both","Architect time through closeout, billed hourly"]]
+  };
+  var sum=function(a,f){return r2(a.reduce(function(t,x){return t+f(x)},0))};
+  var hhKnown=sum(M.hh,function(x){return x[2]});
+  if(Math.abs(hhKnown-KC.hhKnown)>0.01||Math.abs(r2(M.hhPaid+M.hhSigned)-hhKnown)>0.01) warn("Holley Hall vendor lines do not match the known cost.");
+  var gwP=sum(M.lmlGrantWork,function(x){return x[1]}),gwS=sum(M.lmlGrantWork,function(x){return x[2]}),gw=r2(gwP+gwS);
+  var lcP=sum(M.lmlLocal,function(x){return x[1]}),lcS=sum(M.lmlLocal,function(x){return x[2]}),lc=r2(lcP+lcS);
+  var lmlKnown=r2(gw+lc), boardT=sum(M.board,function(x){return x[2]}), lmlIncT=sum(M.lmlInc,function(x){return x[1]});
+  if(Math.abs(lmlKnown-KC.lmlKnown)>0.01) warn("library vendor lines do not match the known cost.");
+  if(Math.abs(boardT-KC.lmlBoard)>0.01) warn("Library Board lines do not match.");
+  var past=r2(gw-KC.lmlAward), lmlTown=r2(past+lc-boardT);
+  if(Math.abs(lmlTown-KC.lmlTown)>0.01) warn("library Town share does not reconcile.");
+  var hhTown=r2(hhKnown-KC.hhGrant), town=r2(hhTown+lmlTown), tot=r2(hhKnown+lmlKnown), grants=r2(KC.hhGrant+KC.lmlAward), incT=r2(KC.hhInc+lmlIncT);
+  var paidT=r2(M.hhPaid+gwP+lcP), signedT=r2(M.hhSigned+gwS+lcS);
+  if(Math.abs(r2(paidT+signedT)-tot)>0.01) warn("paid and signed do not add up to the combined known cost.");
+  var u2=function(v){return usd(v,v%1!==0?1:0)}, u0=function(v){return usd(Math.round(v),0)};
+  var tag=function(b){return '<span class="who '+(b==="Holley Hall"?"hh":b==="Library"?"lml":"")+'"'+(b==="Both"?' style="color:var(--muted)"':'')+'>'+b+'</span> '};
+  // sources
+  var cols={a:"var(--signal)",b:"color-mix(in oklab, var(--signal) 55%, var(--ground))",c:"var(--live)",d:"var(--accent)"};
+  var src=[["State grant, Holley Hall",KC.hhGrant,"a"],["Federal grant, library",KC.lmlAward,"b"],["Library Board",boardT,"c"],["Town money",town,"d"]];
+  $("srcbar").innerHTML=src.map(function(m){return '<i style="width:'+(m[1]/tot*100).toFixed(2)+'%;background:'+cols[m[2]]+'" title="'+m[0]+'"></i>'}).join("");
+  $("srclab").innerHTML=src.map(function(m){return '<span class="k"><span class="sw" style="background:'+cols[m[2]]+'"></span>'+m[0]+' <b>'+u2(m[1])+'</b></span>'}).join("");
+  var srow=function(k,v,t){return '<tr><td class="nm">'+k+'</td><td class="num">'+v+'</td><td>'+t+'</td></tr>'};
+  document.querySelector("#msrc tbody").innerHTML=
+    srow(tag("Holley Hall")+'<br>State MERP grant',u2(KC.hhGrant),'Municipal Energy Resilience Program grant #01155-A172-5443, awarded December 16, 2024. No local match. Paid in full in five payments, February to August 2026.')+
+    srow(tag("Library")+'<br>Federal Capital Projects Fund grant',u2(KC.lmlAward),'Through the Vermont Department of Libraries: $483,000 base award and $58,246.15 contingency (agreement 01130-2024-CPF-003), plus a $316,000 State increase in August 2026 shown in the State\'s grant ledger. No local match. $527,750.12 received as of October 5.')+
+    srow(tag("Library")+'<br>Library Board funds',u2(boardT),M.board.map(function(b){return '<b>'+u2(b[2])+'</b> '+b[0].toLowerCase()+'. '+b[1]+'.'}).join(" ")+' Not Town money and not grant money.')+
+    srow(tag("Holley Hall")+'<br>Town money',u2(hhTown),'What Holley Hall costs past its grant. The Town set aside a '+usd(M.hhReserve,0)+' reserve toward it; '+u2(r2(hhTown-M.hhReserve))+' is beyond the reserve.')+
+    srow(tag("Library")+'<br>Town money',u2(lmlTown),'What is left after the grant and the Library Board funds.')+
+    srow('Efficiency Vermont and GMP incentives','<span class="pend">up to</span> '+u2(incT),'Not yet received. Holley Hall: Green Mountain Power heat pump incentive ($10,652.05, estimate) and Efficiency Vermont weatherization ($10,000 maximum). Library: '+M.lmlInc.map(function(x){return x[0]+' ('+u2(x[1])+')'}).join(" and ")+'.')+
+    '<tr class="tot"><td>Known cost, both buildings</td><td class="num">'+u2(tot)+'</td><td></td></tr>';
+  // contracts
+  var C=[["Both","Vermont Integrated Architecture","Architect and engineering design, construction oversight for both buildings","Subconsultants DuBois &amp; King and Engineering Ventures.",118150,"Approved June 9, 2025"],
+    ["Holley Hall","Silver Maple Construction","General contractor and mechanical","Budget for contract.",399781.65,"Priced January 22, 2026"],
+    ["Holley Hall","Silver Maple, balcony change order","Balcony repairs","Billed on Silver Maple's October 12 pay application.",12942.06,"Signed September 25, 2026"],
+    ["Library","Silver Maple Construction","General contractor","Includes executed change orders, among them the front porch ($30,725.08).",598295.48,"Contract sum at pay application 6"],
+    ["Library","Silver Maple, change order 7","New subfloor, radiant heat and plating on the first floor","Finish flooring is separate.",76743.30,"Signed August 20, 2026"],
+    ["Library","Alloy (Prism Response LLC)","PCB abatement, first floor","Low of two bids.",57013,"Awarded June 22, 2026"],
+    ["Library","Alloy, change order 1","Remove the first-floor wood deck after the first PCB round failed","",59400,"Signed August 11, 2026"],
+    ["Library","Alloy (via Silver Maple)","Asbestos dust and debris cleanup, first floor","Contracted through the general contractor.",38613,"Bid opened June 2026"],
+    ["Library","Stone Environmental","PCB confirmation sampling and closure report","",20600,"Contract with two amendments"],
+    ["Library","Clay Point Associates","Testing, bid documents and oversight of the hazardous-materials work","All paid through September 15, 2026.",11057.43,"Billed so far"]];
+  document.querySelector("#mwho tbody").innerHTML=C.map(function(w){return '<tr><td class="nm">'+tag(w[0])+'<br>'+w[1]+'</td><td>'+w[2]+(w[3]?'<div class="sub2">'+w[3]+'</div>':'')+'</td><td class="num">'+u2(w[4])+'</td><td>'+w[5]+'</td></tr>'}).join("");
+  // cost tiles + bar
+  $("cost4").innerHTML=[
+    [u0(tot),"Known cost so far",u0(paidT)+" paid, "+u0(signedT)+" signed and not yet paid"],
+    [u0(grants),"State and federal grants",Math.round(grants/tot*100)+"% of the cost so far"],
+    [u0(boardT),"Library Board","Front porch and new floor"],
+    [u0(town),"Town money","Before up to "+u0(incT)+" in expected incentives",1]
+  ].map(function(c){return '<div class="c'+(c[3]?' hl':'')+'"><div class="n">'+c[0]+'</div><div class="l">'+c[1]+'</div><div class="s">'+c[2]+'</div></div>'}).join("");
+  var pct=function(v){return (v/tot*100).toFixed(2)+"%"};
+  $("spbar").innerHTML='<i style="width:'+pct(paidT)+';background:var(--signal)" title="Paid"></i>'+
+    '<i style="width:'+pct(signedT)+';background:color-mix(in oklab, var(--signal) 45%, var(--ground))" title="Signed, not paid"></i>'+
+    '<span class="mk" style="left:'+pct(grants)+'"><span>Grants '+u0(grants)+'</span></span>';
+  $("splab").innerHTML='<span class="k"><span class="sw" style="background:var(--signal)"></span>Paid <b>'+u2(paidT)+'</b></span>'+
+    '<span class="k"><span class="sw" style="background:color-mix(in oklab, var(--signal) 45%, var(--ground))"></span>Signed, not yet paid <b>'+u2(signedT)+'</b></span>'+
+    '<span class="k">Past the grants <b>'+u2(r2(tot-grants))+'</b></span>';
+  // ladder
+  $("ladder").innerHTML=[
+    [tag("Holley Hall")+"Known cost comes to "+u0(hhKnown)+". The fixed State grant is "+u0(KC.hhGrant)+".",u0(hhTown),"Town money, Holley Hall"],
+    [tag("Library")+"Grant-type work comes to "+u0(gw)+" against the "+u0(KC.lmlAward)+" award, "+u0(past)+" past it. Add "+u0(lc)+" in local costs outside the grant and take out "+u0(boardT)+" from the Library Board.",u0(lmlTown),"Town money, library"],
+    [tag("Both")+"Add the two together.",u0(town),"Town money, both"],
+    ["Expected incentives of up to "+u0(incT)+" come off the Town's share.",u0(r2(town-incT)),"Town money, if incentives arrive"]
+  ].map(function(r){return '<li><div class="t">'+r[0]+'</div><div class="r">'+r[1]+'<small>'+r[2]+'</small></div></li>'}).join("");
+  $("netnote").innerHTML='<b>What this means.</b> Almost all of the Town\'s share is Holley Hall, where the grant was fixed and the work cost more. At the library, the grant and the Library Board cover nearly everything known so far. For every dollar of Town money, the two projects brought in $'+(grants/town).toFixed(2)+' in grants. The work not yet priced, listed below, will add to the Town\'s share.';
+  // vendor lines
+  var vr=function(k,p,sg){return '<tr><td>'+k+'</td><td class="num">'+(p?u2(p):'')+'</td><td class="num">'+(sg?u2(sg):'')+'</td><td class="num">'+u2(r2(p+sg))+'</td></tr>'};
+  var hhRows=M.hh.map(function(x){var sg=x[0]==="Silver Maple Construction"?M.hhSigned:0;return vr(x[0]+(x[1]?'<div class="sub2">'+x[1]+'</div>':''),r2(x[2]-sg),sg)});
+  $("sp-count").textContent="("+(M.hh.length+M.lmlGrantWork.length+M.lmlLocal.length)+")";
+  document.querySelector("#mspend tbody").innerHTML=
+    '<tr class="grp"><td colspan="4">Holley Hall</td></tr>'+hhRows.join("")+
+    '<tr class="tot"><td>Subtotal</td><td class="num">'+u2(M.hhPaid)+'</td><td class="num">'+u2(M.hhSigned)+'</td><td class="num">'+u2(hhKnown)+'</td></tr>'+
+    '<tr class="grp"><td colspan="4">Library, work of the kind the grant pays for</td></tr>'+M.lmlGrantWork.map(function(x){return vr(x[0],x[1],x[2])}).join("")+
+    '<tr class="tot"><td>Subtotal</td><td class="num">'+u2(gwP)+'</td><td class="num">'+u2(gwS)+'</td><td class="num">'+u2(gw)+'</td></tr>'+
+    '<tr class="grp"><td colspan="4">Library, local costs outside the grant</td></tr>'+M.lmlLocal.map(function(x){return vr(x[0],x[1],x[2])}).join("")+
+    '<tr class="tot"><td>Subtotal</td><td class="num">'+u2(lcP)+'</td><td class="num">'+u2(lcS)+'</td><td class="num">'+u2(lc)+'</td></tr>'+
+    '<tr class="tot"><td>Total known cost, both buildings</td><td class="num">'+u2(paidT)+'</td><td class="num">'+u2(signedT)+'</td><td class="num">'+u2(tot)+'</td></tr>';
+  $("unpriced").innerHTML=M.unpriced.map(function(x){return '<li>'+tag(x[0])+'<b>'+x[1]+'.</b></li>'}).join("");
+
+  // photo order for the lightbox = order of appearance on the page
+  var ORDER=[];
+  function reg(id){var i=ORDER.indexOf(id);if(i<0){ORDER.push(id);i=ORDER.length-1}return i}
+  function strip(el,ids){
+    $(el).innerHTML=ids.map(function(id){var p=DATA.photos[id];
+      return '<figure><button data-ph="'+id+'" aria-label="Enlarge: '+p.c+'"><img loading="lazy" src="img/'+id+'-t.jpg" alt="'+p.c+'"></button><figcaption><span class="d">'+(p.by?'By ':'')+fmtS(p.dt)+'</span>'+p.c+'</figcaption></figure>'}).join("");
+  }
+  strip("stripHH",DATA.stripHH); strip("stripLML",DATA.stripLML); strip("stripPCB",DATA.stripPCB); strip("stripPRE",DATA.stripPRE);
+  document.querySelectorAll("[data-ph]").forEach(function(b){reg(b.getAttribute("data-ph"))});
+  ["cmp-hh-before","cmp-hh-after","cmp-lml-before","cmp-lml-after"].forEach(reg);
+
+  // leakage bars
+  var lmax=H.leak[0].v;
+  $("leak").innerHTML=H.leak.map(function(r,i){
+    var bar=r.v==null?'<i class="empty" style="width:100%"></i>':'<i'+(i===0?' class="soft"':'')+' style="width:'+(r.v/lmax*100).toFixed(1)+'%"></i>';
+    return '<div class="brow"><div class="nm">'+r.label+'<small>'+r.sub+'</small></div><div class="tr">'+bar+'</div><div class="v">'+(r.v==null?'Report pending':r.v.toLocaleString()+' cfm')+'</div></div>'}).join("");
+
+  // PCB rounds, log scale with a tick at the 1 mg/kg standard
+  var hiMax=Math.max.apply(null,DATA.pcb.filter(function(r){return r.hi!=null}).map(function(r){return r.hi}));
+  var lg=function(v){return Math.log10(v+1)/Math.log10(hiMax+1)*100};
+  $("rounds").innerHTML=DATA.pcb.map(function(r){
+    var m=r.hi==null?'<div class="meter"><span class="mt"><s style="left:'+lg(1).toFixed(1)+'%"></s></span><span class="mv">not stated</span></div>'
+      :'<div class="meter"><span class="mt"><i style="width:'+Math.max(3,lg(r.hi)).toFixed(1)+'%"></i><s style="left:'+lg(1).toFixed(1)+'%"></s></span><span class="mv">highest '+r.hi+' mg/kg</span></div>';
+    return '<li><div class="rh"><b>'+r.r+'</b><span>'+r.d+'</span></div>'+m+'<p><b style="color:var(--ink);font-weight:600">'+r.res+'.</b> '+r.next+'</p></li>'}).join("");
+
+  // timeline, checked for date order
+  for(var i=1;i<DATA.tl.length;i++){if(DATA.tl[i].d<DATA.tl[i-1].d) warn("timeline out of order at "+DATA.tl[i].d+".")}
+  $("tlcount").textContent=DATA.tl.length+" milestones, "+fmtS(DATA.tl[0].d)+" to "+fmtS(DATA.tl[DATA.tl.length-1].d);
+  $("tl").innerHTML=DATA.tl.map(function(t){
+    return '<li class="'+t.b+(t.f?' fut':'')+'"><div class="dt">'+fmtL(t.d)+(t.f?' &middot; upcoming':'')+'</div><div class="ev">'+t.t+'</div></li>'}).join("");
+
+  // before/after sliders
+  document.querySelectorAll(".cmp").forEach(function(c){
+    var inp=c.querySelector("input");
+    var set=function(v){c.style.setProperty("--p",v+"%")};
+    inp.addEventListener("input",function(){set(inp.value)});
+    c.addEventListener("pointerdown",function(e){
+      var move=function(ev){var r=c.getBoundingClientRect();var v=Math.max(0,Math.min(100,(ev.clientX-r.left)/r.width*100));inp.value=v;set(v)};
+      move(e);
+    });
+  });
+
+  // lightbox
+  var lb=$("lb"),li=lb.querySelector("img"),lc=lb.querySelector(".cap"),cur=0,last=null;
+  function show(i){cur=(i+ORDER.length)%ORDER.length;var id=ORDER[cur],p=DATA.photos[id];
+    li.src="img/"+id+".jpg";li.alt=p.c;
+    lc.innerHTML='<b>'+(/hh-/.test(id)?"Holley Hall":"Library")+' &middot; '+(p.by?'By ':'')+fmtL(p.dt)+' &middot; '+(cur+1)+' of '+ORDER.length+'</b>'+p.c}
+  function open(i){last=document.activeElement;show(i);lb.classList.add("on");document.body.style.overflow="hidden";lb.querySelector(".x").focus()}
+  function close(){lb.classList.remove("on");document.body.style.overflow="";if(last)last.focus()}
+  document.addEventListener("click",function(e){var b=e.target.closest("button[data-ph]");if(b)open(ORDER.indexOf(b.getAttribute("data-ph")))});
+  lb.querySelector(".x").onclick=close;lb.querySelector(".pv").onclick=function(){show(cur-1)};lb.querySelector(".nx").onclick=function(){show(cur+1)};
+  lb.addEventListener("click",function(e){if(e.target===lb)close()});
+  document.addEventListener("keydown",function(e){if(!lb.classList.contains("on"))return;
+    if(e.key==="Escape")close();else if(e.key==="ArrowLeft")show(cur-1);else if(e.key==="ArrowRight")show(cur+1)});
+  var tx=null;lb.addEventListener("touchstart",function(e){tx=e.touches[0].clientX},{passive:true});
+  lb.addEventListener("touchend",function(e){if(tx==null)return;var dx=e.changedTouches[0].clientX-tx;if(Math.abs(dx)>40)show(cur+(dx<0?1:-1));tx=null});
+
+  $("asof").textContent="Data as of "+fmtL(DATA.asof)+" · Page updated December 10, 2026";
+})();
+</script>
+<script>
+(function(){
+  const tabs=[...document.querySelectorAll('.tablist [role="tab"]')];
+  const keys=tabs.map(t=>t.dataset.tab);
+  const bar=document.querySelector('.tabbar');
+  function show(k, focus, scroll){
+    if(!keys.includes(k)) k=keys[0];
+    tabs.forEach(t=>{const on=t.dataset.tab===k; t.setAttribute('aria-selected',on); t.tabIndex=on?0:-1;
+      document.getElementById('p-'+t.dataset.tab).hidden=!on; if(on) t.scrollIntoView({block:'nearest',inline:'nearest'});});
+    try{ history.replaceState(null,'',k===keys[0]?location.pathname+location.search:'#'+k); }catch(e){}
+    if(scroll){ const pn=document.getElementById('p-'+k); const y=Math.max(0,pn.getBoundingClientRect().top+scrollY-bar.offsetHeight-((document.querySelector('.dbar')||{offsetHeight:0}).offsetHeight)-12); if(scrollY>y) window.scrollTo({top:y}); }
+    if(focus) document.getElementById('t-'+k).focus();
+  }
+  tabs.forEach((t,i)=>{
+    t.addEventListener('click',()=>show(t.dataset.tab,false,true));
+    t.addEventListener('keydown',e=>{
+      let j=null;
+      if(e.key==='ArrowRight') j=(i+1)%tabs.length; else if(e.key==='ArrowLeft') j=(i-1+tabs.length)%tabs.length;
+      else if(e.key==='Home') j=0; else if(e.key==='End') j=tabs.length-1;
+      if(j!==null){ e.preventDefault(); show(keys[j],true,false); }
+    });
+  });
+  document.querySelectorAll('[data-goto]').forEach(b=>b.addEventListener('click',()=>show(b.dataset.goto,false,true)));
+  show((location.hash||'').slice(1),false,false);
+  window.addEventListener('hashchange',()=>show(location.hash.slice(1),false,false));
+})();
+</script>
+</body>
+</html>
